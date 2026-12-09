@@ -1,5 +1,5 @@
 Start server:
-node ./backend/index.js 
+node ./backend/src/index.js 
 
 Send basic GET Request:
 curl localhost:3000/charging-sessions

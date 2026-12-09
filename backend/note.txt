@@ -16,3 +16,9 @@ all the imports broke, and the terminal complains about the use of require("http
 Apparently some libraries only support import and others only support require.
 You can use require through the use of imports though, as described in:
 https://stackoverflow.com/questions/69099763/referenceerror-require-is-not-defined-in-es-module-scope-you-can-use-import-in
+
+There is going to be a race condition, if we let the Requests directly change the json file(s),
+so we might want to work on a message que, however, that means we need to bring together all the requests,
+which are currently seperately handled by listener functions.
+Either that, or we use a mutex.
+Or maybe thats out of the scope for this task.

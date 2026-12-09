@@ -1,3 +1,5 @@
+import { post_entry } from './util.ts'
+
 export enum methods {
     M_Post = "post",
     M_Get = "get",
@@ -19,12 +21,7 @@ export enum methods {
  */
 export interface post_request {
     method: methods.M_Post,
-    date: number
-    battery_size: number,
-    charge_before: number,
-    charge_after: number,
-    energy_cost: number,
-    charging_speed: number
+    entry: post_entry
 }
 
 /**

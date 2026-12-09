@@ -1,0 +1,11 @@
+{
+    "entries": [
+        {
+            "id": 0,
+            "date": 100,
+            "charge_time": 1,
+            "total_charge": 2,
+            "cost": 3.5
+        }
+    ]
+}
