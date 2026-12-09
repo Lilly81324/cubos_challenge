@@ -1,0 +1,28 @@
+Step 1: Setup
+- Read through task and write down questions
+- Send questions to Carsten
+- Figure out basic folder structure
+- Decide if we want to use websockets for communication
+- Set up js interfaces for the communication messages
+
+Step 2: Curl Tests
+- Set up minimal webserver to serve static files
+- Add seperate end point /charging-sessions
+
+Step 3: Backend Setup
+- Set up backend to save and load data from central json file
+- Set up post, get and delete method functions to handle entries to the json object
+- Set up error cases and their response messages
+
+Step 4: Basic Web Presence
+- Create html file served as root on out endpoint
+- Add Script running on the page
+- Add Fields for Akkugröße, Ladestand (von), Ladestand (bis), Strompreis und Ladeleistung
+- Add button to submit field data, also adds the date as a field
+- Add button for requesting all the sessions stored on backend
+- Add Field and Button that takes an Id and deletes said entry on backend
+
+Step 5:
+- Error testing, check for subject compliance
+- Test empty json file, invalid content, 400, 404, 500, common crash cases
+- Explain CORS in Readme
