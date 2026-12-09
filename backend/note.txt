@@ -1,0 +1,11 @@
+Ich habe große Probleme mit dem Control-Flow von Request und Response.
+Solche asynchronität bin ich nicht gewöhnt.
+Es scheint so, als müsste ich zum Beispiel für POST Requests warten,
+bis die Chunks des Bodys alle abgeschickt wurde, 
+weshalb ich Event Listener hinzufügen muss.
+Aber diese Event Listener werden dann im normalen Control-Flow hinzugefügt,
+was eine Race Condition hinzufügt.
+Das bedeutet ich muss irgendwie das Abschicken der Response pausieren,
+bis der ganze Content angekommen ist.
+Oder ich schicke die Response von dem Event Listener aus,
+wobei ich mir nicht sicher bin, ob das dann die gleiche Response ist, die der Browser erwartet.
