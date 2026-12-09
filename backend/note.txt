@@ -9,3 +9,10 @@ Das bedeutet ich muss irgendwie das Abschicken der Response pausieren,
 bis der ganze Content angekommen ist.
 Oder ich schicke die Response von dem Event Listener aus,
 wobei ich mir nicht sicher bin, ob das dann die gleiche Response ist, die der Browser erwartet.
+
+
+For some reason, when I added imports to files with helper functions,
+all the imports broke, and the terminal complains about the use of require("http").
+Apparently some libraries only support import and others only support require.
+You can use require through the use of imports though, as described in:
+https://stackoverflow.com/questions/69099763/referenceerror-require-is-not-defined-in-es-module-scope-you-can-use-import-in

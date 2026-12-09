@@ -1,55 +1,40 @@
+import { serve_homepage } from './handlers/serve_homepage.js';
+import { serve_404 } from './handlers/serve_404.js';
+import { handle_post } from './handlers/handle_post.js';
+import { handle_get } from './handlers/handle_get.js';
+import { handle_delete } from './handlers/handle_delete.js';
+import { handle_invalid_method } from './handlers/handle_invalid_method.js';
+
+import { createRequire } from "module";
+const require = createRequire(import.meta.url);
 const http = require("http")
 
-/**
- * Registers listeners to the Request, which will run async
- * 
- * @param req Request listener object that came in
- * @param res Response listener object
- */
-function handle_post(req, res) {
-    let body = '';
-    req.on('data', chunk => {
-        console.log("Received chunk data")
-        body += chunk.toString();
-    })
-    req.on('end', () => {
-        console.log("Finished reading: ", body)
-
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({
-            data: 'POST Request Response',
-        }));
-    })
-    // After registering listener functions we return to regular control flow
-}
-
-let server_reading = false;
-
-// Creating server 
+// Creating server with endpoints at / and /charging-sessions
 const server = http.createServer((req, res) => {
-
-    console.log("Received ", req.method, " Request")
+    console.log("Received ", req.method, " Request to ", req.url)
+    if (req.method == "GET" && req.url == "/") {
+        serve_homepage(req, res);
+        return ;
+    }
+    if (req.url != '/charging-sessions') {
+        serve_404(req, res);
+        return ;
+    }
     if (req.method == 'POST') {
-        handle_post(req, res)
+        handle_post(req, res);
+        return ;
     }
     else if (req.method == 'GET') {
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({
-            data: 'GET Request Response',
-        }));
+        handle_get(req, res)
+        return ;
     }
     else if (req.method == 'DELETE') {
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({
-            data: 'DELETE Request Response',
-        }));
+        handle_delete(req, res)
+        return ;
     }
     else {
-        console.log("Error: Unhandled Method");
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({
-            data: 'Invalid Method Response',
-        }));
+        handle_invalid_method(req, res);
+        return ;
     }
 })
 
