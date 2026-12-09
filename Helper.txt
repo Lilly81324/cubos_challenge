@@ -1,5 +1,10 @@
-Start server:
-node ./backend/src/index.js 
+Compile backend files:
+In ./backend run:
+npm run build
+
+Start backend server:
+In ./backend run:
+npm run dev
 
 Send basic GET Request:
 curl localhost:3000/charging-sessions
