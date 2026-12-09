@@ -1,16 +1,14 @@
-import { serve_homepage } from './handlers/serve_homepage.js';
-import { serve_404 } from './handlers/serve_404.js';
-import { handle_post } from './handlers/handle_post.js';
-import { handle_get } from './handlers/handle_get.js';
-import { handle_delete } from './handlers/handle_delete.js';
-import { handle_invalid_method } from './handlers/handle_invalid_method.js';
-
-import { createRequire } from "module";
-const require = createRequire(import.meta.url);
-const http = require("http")
+import { createServer } from "http";
+import { serve_homepage } from './handlers/serve_homepage';
+import { serve_404 } from './handlers/serve_404';
+import { handle_post } from './handlers/handle_post';
+import { handle_get } from './handlers/handle_get';
+import { handle_delete } from './handlers/handle_delete';
+import { handle_invalid_method } from './handlers/handle_invalid_method';
+import { IncomingMessage, ServerResponse } from "http";
 
 // Creating server with endpoints at / and /charging-sessions
-const server = http.createServer((req, res) => {
+export const handler = async (req: IncomingMessage, res: ServerResponse) => {
     console.log("Received ", req.method, " Request to ", req.url)
     if (req.method == "GET" && req.url == "/") {
         serve_homepage(req, res);
@@ -36,8 +34,13 @@ const server = http.createServer((req, res) => {
         handle_invalid_method(req, res);
         return ;
     }
-})
+}
 
-server.listen((3000), () => {
+
+const port = 3000
+
+const server = createServer(handler)
+
+server.listen((port), () => {
     console.log("Server up");
 })

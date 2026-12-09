@@ -22,3 +22,23 @@ so we might want to work on a message que, however, that means we need to bring 
 which are currently seperately handled by listener functions.
 Either that, or we use a mutex.
 Or maybe thats out of the scope for this task.
+
+Writing everything in JS and then switching to TS was a terrible idea.
+I am getting so many issues that I dont really understand why they come up.
+One of them was that the http library wasnt recognized, but adding node to the types in the tsconfig fixed that.
+
+Now I wrote all my files into typescript, set up everything around it, and npx doesnt throw errors anymore.
+But when I run node it cannot find ANY local modules for some reason.
+I can run the compiled js version, which has some issues that look solvable,
+
+Oh lol, just found out that Typescript isnt actually a different interpreter INSTEAD of Js,
+but instead just a sort of compiler that compiles js files into the dist dir.
+
+Problem: Typescripts current directory (the pwd) starts near the compiled js file,
+aka in the dist directory instead of near root.
+I dont really wanna have to write ../../., and so every time now,
+i am looking if there is something to add into the tsconfig.json to specify which pwd the program starts with.
+
+Okay so I figured out that last issue, but now I am working on getting the code ready to be uploaded to github,
+added a gitignore and deleted the contents of dist and node_modules, but running tsc or npx tsc now wont populate my dist dir with the compiled files.
+Found the solution according to https://stackoverflow.com/questions/48751820/no-output-from-compiler , I need to delete the .tsbuildinfo
