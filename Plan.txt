@@ -1,12 +1,12 @@
 Step 1: Setup
 - [x] Read through task and write down questions
 - [x] Send questions to Carsten
-- [ ] Figure out basic folder structure
-- [ ] Decide if we want to use websockets for communication
+- [x] Figure out basic folder structure
+- [x] Decide if we want to use websockets for communication
 - [x] Set up js interfaces for the communication messages
 
 Step 2: Curl Tests
-- [ ] Set up minimal webserver to serve static files
+- [x] Set up minimal webserver
 - [ ] Add seperate end point /charging-sessions
 
 Step 3: Backend Setup

@@ -1,0 +1,6 @@
+Fix Readme
+Choose in which language notes should be
+Look into windows compatibility?
+Automation of server
+Writing example curl commands for the endpoint
+Try and make as much JS into TS as possible

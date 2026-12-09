@@ -1,0 +1,12 @@
+Start server:
+node ./backend/index.js 
+
+Send basic GET Request:
+curl localhost:3000/charging-sessions
+
+Send basic DELETE Request:
+curl localhost:3000/charging-sessions -X DELETE
+
+Send POST Request with json body:
+curl --header "Content-Type: application/json" --request POST --data '{"username":"xyz","password":"xyz"}' http://localhost:3000/charging-sessions
+
