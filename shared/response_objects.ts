@@ -17,7 +17,7 @@ export interface get_response {
  * entries: list of entries to return
  */
 export interface get_all_response {
-    entry: Array<entry>
+    entries: Array<entry>
 }
 
 /**
