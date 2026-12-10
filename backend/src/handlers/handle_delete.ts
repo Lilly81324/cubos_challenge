@@ -17,63 +17,73 @@ function verify_id(url_id: string, setId: (number) => void) {
         return (false);
     url_id = url_id.slice(1);
     id = Number(url_id);
-    console.log("Inner Scope number: ", id);
     if (id != id || id == Infinity || id < 0)
         return (false);
     setId(id);
     return (true);
 }
 
+/**
+ * Writes Error to SErver and Client that the id given in the url is malformed
+ * 
+ * @param res Response to write to
+ * @param url_id Malformed id
+ */
+function error_malformed_id(res: ServerResponse, url_id: string) {
+    console.log(`Client gave malformed id to delete: ${url_id}`);
+    res.writeHead(400, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({
+        error_code: 400,
+        error_msg: `Invalid Data Error: Given id to delete is malformed: ${url_id}`
+    }));
+}
+
+/**
+ * Writes Error to Server and Client that entry with given id is missing
+ * 
+ * @param res Response to write to
+ * @param id if of the entry thats missing
+ */
+function error_missing_entry(res: ServerResponse, id: number) {
+    console.log(`Client tried to delete entry with non-registered id: ${id}`);
+    res.writeHead(404, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({
+        error_code: 404,
+        error_msg: `Missing Entry Error: The entry with the id ${id} could not be located`
+    }));
+}
+
+/**
+ * Attempts to delete the entry with the given id from the database
+ * 
+ * @param req Request Listener to register events to
+ * @param res Response Listener to write responses on
+ * @param url_id the seperated id part of the url needed for identifying entry to delete
+ */
 export function handle_delete(req: IncomingMessage, res: ServerResponse, url_id: string ): void {
     let body = '';
     req.on('data', chunk => {
         body += chunk.toString();
     })
     req.on('end', () => {
-        console.log(req.url)
-        console.log(`Received url id: ${url_id}`);
-        // Parse & verify paylod
-        // Get id from payload
         let id: number = 0;
         if (!verify_id(url_id, (num: number) => {id = num})) {
-            console.log(`Client gave malformed id to delete: ${url_id}`);
-            res.writeHead(400, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({
-                error_code: 400,
-                error_msg: `Invalid Data Error: Given id to delete is malformed: ${url_id}`
-            }));
+            error_malformed_id(res, url_id)
             return ;
         }
-        console.log("Deleting number ", id);
-
-        // Load Database
         const entry_list = load_database(res);
         if (!entry_list)
             return;
-
-        // Try to find entry with matching id
         const index = entry_list.entries.findIndex((entry: entry) => entry.id == id);
-
-        // If no such entry, 404
         if (index < 0) {
-            console.log(`Client tried to delete entry with non-registered id: ${id}`);
-            res.writeHead(404, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({
-                error_code: 404,
-                error_msg: `Missing Entry Error: The entry with the id ${url_id} could not be located`
-            }));
+            error_missing_entry(res, id);
             return ;
         }
 
-        // Delete entry
         entry_list.entries.splice(index, 1);
-
-        // Write Database
         if (!save_database(res, entry_list))
             return ;
-
-        // Return success message
-        console.log(`Handling DELETE Request by deleting entry with id ${id}`);
+        console.log(`Handled DELETE Request by deleting entry with id ${id}`);
         res.writeHead(200, { 'Content-Type': 'application/json' });
         const response_obj: delete_response = {id: id}
         res.end(JSON.stringify(response_obj));

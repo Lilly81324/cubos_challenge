@@ -1,3 +1,25 @@
 {
-    "entries": []
+    "entries": [
+        {
+            "id": 0,
+            "date": 1796932166.834,
+            "charge_time": 10,
+            "total_charge": 500,
+            "cost": 2500
+        },
+        {
+            "id": 0,
+            "date": 1796932185.584,
+            "charge_time": 10,
+            "total_charge": 500,
+            "cost": 2500
+        },
+        {
+            "id": 0,
+            "date": 1796933270.829,
+            "charge_time": 10,
+            "total_charge": 500,
+            "cost": 2500
+        }
+    ]
 }

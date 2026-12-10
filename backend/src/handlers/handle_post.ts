@@ -57,8 +57,14 @@ function parse_post_to_entry(data: string, set_error: (msg: string) => void): po
         energy_cost: 0,
         charging_speed: 0
     }
-    
-    const obj = JSON.parse(data);
+    let obj;
+    try {
+        obj = JSON.parse(data);
+    }
+    catch (e) {
+        set_error("Error: Post is malformed JSON");
+        return (undefined);
+    }
     if (!obj || !obj.entry) {
         set_error("Error: Post is malformed or missing entry");
         return (undefined);
@@ -131,14 +137,14 @@ export function handle_post(req: IncomingMessage, res: ServerResponse): void {
         const new_entry = entry_calculator(post_entry)
 
         // Add Entry to Array
-        console.log("Handled POST Request by adding new Entry with id: ", new_entry.id)
         entry_list.entries.push(new_entry);
-
+        
         // Write Array to file
         if (!save_database(res, entry_list))
             return ;
-
+        
         // Send single entry response
+        console.log("Handled POST Request by adding new Entry with id: ", new_entry.id)
         const response_obj: get_response = {
             entry: new_entry
         }

@@ -10,7 +10,6 @@ function verify_url(url: string | undefined, method: string | undefined, setUrlI
     if (!url || !method)
         return false
     const url_list: Array<string> = url?.split('/', 4);
-    console.log("Url List: ", url_list);
     if (url_list.length < 1)
         return false;
     if (url_list[0] != "")
@@ -41,10 +40,10 @@ export const handler = async (req: IncomingMessage, res: ServerResponse) => {
     // Catch Unhandled urls
     let url_id = ""
     if (!verify_url(req.url, req.method, (newUrl: string) => {url_id = newUrl})) {
+        console.log("Requests url is not registered to any functionality, serving 404 Page");
         serve_404(req, res);
         return ;
     }
-    console.log(`Outer scope url_id: ${url_id} |`);
     if (req.method == 'POST') {
         handle_post(req, res);
         return ;
