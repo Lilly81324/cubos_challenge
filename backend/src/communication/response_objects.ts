@@ -27,6 +27,7 @@ export interface get_all_response {
  * id: deleted entries id
  */
 export interface delete_response {
+    message: string,
     id: number
 }
 

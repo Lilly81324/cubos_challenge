@@ -87,7 +87,7 @@ function parse_post_to_entry(data: string, set_error: (msg: string) => void): po
     post.charging_speed = e.charging_speed as number;
     if (post.charge_after < post.charge_before) {
         set_error("Error: Charge cannot decrease during charging process");
-        return (post);
+        return (undefined);
     }
     set_error("");
     return (post)

@@ -52,16 +52,16 @@ Test Cases:
     curl --header "Content-Type: application/json"   --request POST   --data '{"method": "M_Post", "entry": {}}'   http://localhost:3000/charging-sessions
     curl --header "Content-Type: application/json"   --request POST   --data '{"method": "M_Post", "entry": {"charge_before": 10, "charge_after": 60, "energy_cost": 5, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
     curl --header "Content-Type: application/json"   --request POST   --data '{"method": "M_Post", "entry": {"battery_size": 1000, "charge_after": 60, "energy_cost": 5, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
-    curl --header "Content-Type: application/json"   --request POST   --data '{"method": "loool", "entry":  {"battery_size": 1000, "charge_before": 10, "charge_after": 60, "energy_cost": 5, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
-    curl --header "Content-Type: application/json"   --request POST   --data '{"method": "", "entry":  {"battery_size": 1000, "charge_before": 10, "charge_after": 60, "energy_cost": 5, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
+    -> unchecked curl --header "Content-Type: application/json"   --request POST   --data '{"method": "loool", "entry":  {"battery_size": 1000, "charge_before": 10, "charge_after": 60, "energy_cost": 5, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
+    -> also fail curl --header "Content-Type: application/json"   --request POST   --data '{"method": "", "entry":  {"battery_size": 1000, "charge_before": 10, "charge_after": 60, "energy_cost": 5, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
 #Attempt to submit invalid data
     curl --header "Content-Type: application/json"   --request POST   --data '{"method": "M_Post", "entry": {"battery_size": 1000, "charge_before": -10, "charge_after": 60, "energy_cost": 5, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
     curl --header "Content-Type: application/json"   --request POST   --data '{"method": "M_Post", "entry": {"battery_size": -1, "charge_before": 10, "charge_after": 60, "energy_cost": 5, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
     curl --header "Content-Type: application/json"   --request POST   --data '{"method": "M_Post", "entry": {"battery_size": 1000, "charge_before": 10, "charge_after": 101, "energy_cost": 5, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
     curl --header "Content-Type: application/json"   --request POST   --data '{"method": "M_Post", "entry": {"battery_size": 1000, "charge_before": 10, "charge_after": 60, "energy_cost": -1, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
-    curl --header "Content-Type: application/json"   --request POST   --data '{"method": "M_Post", "entry": {"battery_size": 1000, "charge_before": 10, "charge_after": 60, "energy_cost": 5, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
     curl --header "Content-Type: application/json"   --request POST   --data '{"method": "M_Post", "entry": {"battery_size": 1000, "charge_before": 10, "charge_after": 60, "energy_cost": 5, "charging_speed": 0}}'   http://localhost:3000/charging-sessions
     curl --header "Content-Type: application/json"   --request POST   --data '{"method": "M_Post", "entry": {"battery_size": 1000, "charge_before": 60, "charge_after": 10, "energy_cost": 5, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
+
 
 #DELETE
 #Delete entry with id in database
@@ -80,7 +80,7 @@ Test Cases:
     curl localhost:3000/charging-sessions/2abc -X DELETE
 #Delete entry with no id
     curl localhost:3000/charging-sessions/ -X DELETE
-        curl localhost:3000/charging-sessions -X DELETE
+    curl localhost:3000/charging-sessions -X DELETE
         !!! Note, this shows "Nothing to serve on this endpoint" since it is just treated as generic wrong request!!!
 #Delete entry with id not in database
     curl localhost:3000/charging-sessions/:131313131313131 -X DELETE

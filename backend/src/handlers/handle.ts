@@ -23,8 +23,11 @@ function verify_url(url: string | undefined, method: string | undefined, setUrlI
     if (url_list.length == 2 && (method == "POST" || method == "GET")) {
         return (true)
     }
-    if (url_list.length == 3 && method == "DELETE") {
-        setUrlId(url_list[2]);
+    if (method == "DELETE") {
+        if (url_list.length == 3)
+            setUrlId(url_list[2]);
+        else
+            setUrlId("");
         return true
     }
     return false

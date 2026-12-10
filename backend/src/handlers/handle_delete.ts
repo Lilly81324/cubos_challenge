@@ -34,7 +34,7 @@ function error_malformed_id(res: ServerResponse, url_id: string) {
     res.writeHead(400, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({
         error_code: 400,
-        error_msg: `Invalid Data Error: Given id to delete is malformed: ${url_id}`
+        error_msg: `Invalid Data Error: Given id to delete is malformed: [${url_id}]`
     }));
 }
 
@@ -85,7 +85,10 @@ export function handle_delete(req: IncomingMessage, res: ServerResponse, url_id:
             return ;
         console.log(`Handled DELETE Request by deleting entry with id ${id}`);
         res.writeHead(200, { 'Content-Type': 'application/json' });
-        const response_obj: delete_response = {id: id}
+        const response_obj: delete_response = {
+            message: "Succesfully deleted entry",
+            id: id
+        }
         res.end(JSON.stringify(response_obj));
     });
 }
