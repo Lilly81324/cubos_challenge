@@ -1,8 +1,7 @@
 import { IncomingMessage, ServerResponse } from 'http';
 import { load_database } from '../util/load_database';
 import { save_database } from '../util/save_database';
-import { delete_response } from '../communication/response_objects'
-import { entry } from '../communication/util'
+import { entry, delete_response, error_response } from '../util/packet_interfaces'
 
 /**
  * Parses the id given in params as a number
@@ -32,10 +31,11 @@ function verify_id(url_id: string, setId: (number) => void) {
 function error_malformed_id(res: ServerResponse, url_id: string) {
     console.log(`Client gave malformed id to delete: ${url_id}`);
     res.writeHead(400, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({
-        error_code: 400,
-        error_msg: `Invalid Data Error: Given id to delete is malformed: [${url_id}]`
-    }));
+    const error_obj: error_response = {
+        code: 400,
+        message: `Invalid Data Error: Given id to delete is malformed: [${url_id}]`
+    }
+    res.end(JSON.stringify(error_obj));
 }
 
 /**
@@ -47,10 +47,11 @@ function error_malformed_id(res: ServerResponse, url_id: string) {
 function error_missing_entry(res: ServerResponse, id: number) {
     console.log(`Client tried to delete entry with non-registered id: ${id}`);
     res.writeHead(404, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({
-        error_code: 404,
-        error_msg: `Missing Entry Error: The entry with the id ${id} could not be located`
-    }));
+    const error_obj: error_response = {
+        code: 404,
+        message: `Missing Entry Error: The entry with the id ${id} could not be located`
+    }
+    res.end(JSON.stringify(error_obj));
 }
 
 /**

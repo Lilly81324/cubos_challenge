@@ -1,6 +1,6 @@
 import { ServerResponse } from 'http';
 import { readFileSync, openSync, closeSync, writeFileSync } from 'fs'
-import { entry_list } from '../communication/util'
+import { entry_list } from './packet_interfaces'
 import { error_opening_file } from './error_opening_file'
 
 /**

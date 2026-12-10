@@ -1,9 +1,9 @@
 import { IncomingMessage, ServerResponse } from 'http';
-import { post_entry, entry_list } from '../communication/util'
-import { get_response } from '../communication/response_objects'
+import { post_entry, entry_list, post_request, get_response } from '../util/packet_interfaces'
 import { entry_calculator } from '../util/entry_calculator'
 import { load_database } from '../util/load_database'
 import { save_database } from '../util/save_database'
+import { error_response } from '../util/packet_interfaces'
 
 /**
  * Checks if given input value is defined, numeric and in bounds and returns true if valid
@@ -21,20 +21,20 @@ function inputCheck(
     min: number, 
     max: number) {
     if (input == undefined) {
-        set_error(`Error: ${fieldName} is missing`);
+        set_error(`${fieldName} is missing`);
         return false;
     }
     if (Number(input) != Number(input)) {
-        set_error(`Error: ${fieldName} is not a valid number`);
+        set_error(`${fieldName} is not a valid number`);
         return false;
     }
     const num = Number(input);
     if (num < min) {
-        set_error(`Error: ${fieldName} is too small`);
+        set_error(`${fieldName} is too small`);
         return false;
     }
     if (num > max) {
-        set_error(`Error: ${fieldName} is too large`);
+        set_error(`${fieldName} is too large`);
         return false;
     }
     set_error("")
@@ -57,16 +57,16 @@ function parse_post_to_entry(data: string, set_error: (msg: string) => void): po
         energy_cost: 0,
         charging_speed: 0
     }
-    let obj;
+    let obj: post_request;
     try {
         obj = JSON.parse(data);
     }
     catch (e) {
-        set_error("Error: Post is malformed JSON");
+        set_error("Post is malformed JSON");
         return (undefined);
     }
     if (!obj || !obj.entry) {
-        set_error("Error: Post is malformed or missing entry");
+        set_error("Post is malformed or missing entry");
         return (undefined);
     }
     const e = obj.entry
@@ -86,7 +86,7 @@ function parse_post_to_entry(data: string, set_error: (msg: string) => void): po
     post.energy_cost = e.energy_cost as number;
     post.charging_speed = e.charging_speed as number;
     if (post.charge_after < post.charge_before) {
-        set_error("Error: Charge cannot decrease during charging process");
+        set_error("Charge cannot decrease during charging process");
         return (undefined);
     }
     set_error("");
@@ -99,10 +99,11 @@ function parse_post_to_entry(data: string, set_error: (msg: string) => void): po
 function error_invalid_data(res: ServerResponse, error_msg: string): void {
     console.log(`Invalid Post received: ${error_msg}`);
     res.writeHead(400, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({
-        error_code: 400,
-        error_msg: error_msg
-    }));
+    const error_obj: error_response = {
+        code: 400,
+        message: `Internal Server Error: ${error_msg}`
+    }
+    res.end(JSON.stringify(error_obj));
 }
 
 /**

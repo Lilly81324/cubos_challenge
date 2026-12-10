@@ -1,4 +1,4 @@
-import { post_entry, entry } from '../communication/util'
+import { post_entry, entry } from './packet_interfaces'
 import { newIdGenerator } from '../index'
 
 
