@@ -14,6 +14,12 @@ function error_open_file(res: ServerResponse, error_msg: string): void {
 
 }
 
+/**
+ * Loads Database from disk to memory and returns it as object
+ * 
+ * @param res Response to fill out with error message in case of failure
+ * @returns entry_list object if opening and parsing succesfull, otherwise returns undefined
+ */
 export function load_database(res: ServerResponse): undefined | entry_list {
     // Open file and load existing list to memory
     let fd = 0;

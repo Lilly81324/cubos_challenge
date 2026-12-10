@@ -54,3 +54,6 @@ Seems like I will just have to make sure the files are the same at buildtime, ma
 
 Its a bit annoying that I cant just store the database as an array,
 cause json is for objects, so the object must have a member which is an array. :c
+
+The way ids are given in the url is super annoying,
+and means i need to do lots of string operations and edge checking to make sure urls are valid

@@ -131,7 +131,7 @@ export function handle_post(req: IncomingMessage, res: ServerResponse): void {
         const new_entry = entry_calculator(post_entry)
 
         // Add Entry to Array
-        console.log("New Entry added: ", new_entry)
+        console.log("Handled POST Request by adding new Entry with id: ", new_entry.id)
         entry_list.entries.push(new_entry);
 
         // Write Array to file

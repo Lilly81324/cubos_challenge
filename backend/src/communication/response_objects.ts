@@ -21,6 +21,16 @@ export interface get_all_response {
 }
 
 /**
+ * Used to inform Client deletion was successfull
+ * Server > Client
+ * 
+ * id: deleted entries id
+ */
+export interface delete_response {
+    id: number
+}
+
+/**
  * Used to inform Client of a post request with malformed data
  * Error Code 400
  * Server > Client

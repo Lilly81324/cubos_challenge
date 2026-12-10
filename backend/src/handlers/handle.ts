@@ -6,6 +6,31 @@ import { handle_delete } from './handle_delete';
 import { handle_invalid_method } from './handle_invalid_method';
 import { IncomingMessage, ServerResponse } from "http";
 
+function verify_url(url: string | undefined, method: string | undefined, setUrlId: (string) => void) {
+    if (!url || !method)
+        return false
+    const url_list: Array<string> = url?.split('/', 4);
+    console.log("Url List: ", url_list);
+    if (url_list.length < 1)
+        return false;
+    if (url_list[0] != "")
+        return false;
+    if (url_list.length > 3)
+        return false;
+    // 2 or 3 urls
+    if (url_list[1] != "charging-sessions")
+        return false;
+    // 2 or 3 urls to charging-sessions
+    if (url_list.length == 2 && (method == "POST" || method == "GET")) {
+        return (true)
+    }
+    if (url_list.length == 3 && method == "DELETE") {
+        setUrlId(url_list[2]);
+        return true
+    }
+    return false
+}
+
 // Creating server with endpoints at / and /charging-sessions
 export const handler = async (req: IncomingMessage, res: ServerResponse) => {
     console.log("Received ", req.method, " Request to ", req.url)
@@ -13,10 +38,13 @@ export const handler = async (req: IncomingMessage, res: ServerResponse) => {
         serve_homepage(req, res);
         return ;
     }
-    if (req.url != '/charging-sessions') {
+    // Catch Unhandled urls
+    let url_id = ""
+    if (!verify_url(req.url, req.method, (newUrl: string) => {url_id = newUrl})) {
         serve_404(req, res);
         return ;
     }
+    console.log(`Outer scope url_id: ${url_id} |`);
     if (req.method == 'POST') {
         handle_post(req, res);
         return ;
@@ -26,7 +54,7 @@ export const handler = async (req: IncomingMessage, res: ServerResponse) => {
         return ;
     }
     else if (req.method == 'DELETE') {
-        handle_delete(req, res)
+        handle_delete(req, res, url_id)
         return ;
     }
     else {
