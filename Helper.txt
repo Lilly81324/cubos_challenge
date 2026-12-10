@@ -10,8 +10,77 @@ Send basic GET Request:
 curl localhost:3000/charging-sessions
 
 Send basic DELETE Request:
-curl localhost:3000/charging-sessions -X DELETE
+curl localhost:3000/charging-sessions/:0 -X DELETE
 
 Send POST Request with json body:
 curl --header "Content-Type: application/json"   --request POST   --data '{"method": "M_Post", "entry": {"battery_size": 1000, "charge_before": 10, "charge_after": 60, "energy_cost": 5, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
 
+
+
+Test Cases:
+
+# Main Page
+    curl localhost:3000
+
+# Invalid urls
+    curl localhost:3000/taxes
+
+#GET
+#Send valid GET Request
+    curl localhost:3000/charging-sessions
+#Attempt to Post while database unreadable
+    Rename, delete or change permissions on database file, then send valid Post Request
+#Attempt to Post while database unwriteable
+    Rename, delete or change permissions on database file, then send valid Post Request
+#Attempt to load database while content is not a valid json object
+    Just write some nonsense in the database, then send valid Post Request
+
+#POST
+#Send valid Post Request
+    curl --header "Content-Type: application/json"   --request POST   --data '{"method": "M_Post", "entry": {"battery_size": 1000, "charge_before": 10, "charge_after": 60, "energy_cost": 5, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
+#Attempt to Post while database unreadable
+    Rename, delete or change permissions on database file, then send valid Post Request
+#Attempt to Post while database unwriteable
+    Rename, delete or change permissions on database file, then send valid Post Request
+#Attempt to load database while content is not a valid json object
+    Just write some nonsense in the database, then send valid Post Request
+#Attempt to submit empty body
+    curl --header "Content-Type: application/json"   --request POST   --data ''   http://localhost:3000/charging-sessions
+#Attempt to submit invalid json body
+    curl --header "Content-Type: application/json"   --request POST   --data '{'   http://localhost:3000/charging-sessions
+#Attempt to submit with missing fields
+    curl --header "Content-Type: application/json"   --request POST   --data '{"method": "M_Post", "entry": {}}'   http://localhost:3000/charging-sessions
+    curl --header "Content-Type: application/json"   --request POST   --data '{"method": "M_Post", "entry": {"charge_before": 10, "charge_after": 60, "energy_cost": 5, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
+    curl --header "Content-Type: application/json"   --request POST   --data '{"method": "M_Post", "entry": {"battery_size": 1000, "charge_after": 60, "energy_cost": 5, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
+    curl --header "Content-Type: application/json"   --request POST   --data '{"method": "loool", "entry":  {"battery_size": 1000, "charge_before": 10, "charge_after": 60, "energy_cost": 5, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
+    curl --header "Content-Type: application/json"   --request POST   --data '{"method": "", "entry":  {"battery_size": 1000, "charge_before": 10, "charge_after": 60, "energy_cost": 5, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
+#Attempt to submit invalid data
+    curl --header "Content-Type: application/json"   --request POST   --data '{"method": "M_Post", "entry": {"battery_size": 1000, "charge_before": -10, "charge_after": 60, "energy_cost": 5, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
+    curl --header "Content-Type: application/json"   --request POST   --data '{"method": "M_Post", "entry": {"battery_size": -1, "charge_before": 10, "charge_after": 60, "energy_cost": 5, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
+    curl --header "Content-Type: application/json"   --request POST   --data '{"method": "M_Post", "entry": {"battery_size": 1000, "charge_before": 10, "charge_after": 101, "energy_cost": 5, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
+    curl --header "Content-Type: application/json"   --request POST   --data '{"method": "M_Post", "entry": {"battery_size": 1000, "charge_before": 10, "charge_after": 60, "energy_cost": -1, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
+    curl --header "Content-Type: application/json"   --request POST   --data '{"method": "M_Post", "entry": {"battery_size": 1000, "charge_before": 10, "charge_after": 60, "energy_cost": 5, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
+    curl --header "Content-Type: application/json"   --request POST   --data '{"method": "M_Post", "entry": {"battery_size": 1000, "charge_before": 10, "charge_after": 60, "energy_cost": 5, "charging_speed": 0}}'   http://localhost:3000/charging-sessions
+    curl --header "Content-Type: application/json"   --request POST   --data '{"method": "M_Post", "entry": {"battery_size": 1000, "charge_before": 60, "charge_after": 10, "energy_cost": 5, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
+
+#DELETE
+#Delete entry with id in database
+    Cant generate command here, since id has to be one already in database and that cant be manually made
+    Just check Post for generating a valid entry, check the id, and then replace "1234" below with the number of that entry
+    curl localhost:3000/charging-sessions/:1234 -X DELETE
+#Attempt to Delete entry while database unreadable
+    Rename, delete or change permissions on database file, then:
+    curl localhost:3000/charging-sessions/:0 -X DELETE
+#Attempt to Delete entry while database unwriteable
+    Rename, delete or change permissions on database file, then:
+    curl localhost:3000/charging-sessions/:0 -X DELETE
+#Delete entry with malformed id
+    curl localhost:3000/charging-sessions/2abc -X DELETE
+    curl localhost:3000/charging-sessions/:abc -X DELETE
+    curl localhost:3000/charging-sessions/2abc -X DELETE
+#Delete entry with no id
+    curl localhost:3000/charging-sessions/ -X DELETE
+        curl localhost:3000/charging-sessions -X DELETE
+        !!! Note, this shows "Nothing to serve on this endpoint" since it is just treated as generic wrong request!!!
+#Delete entry with id not in database
+    curl localhost:3000/charging-sessions/:131313131313131 -X DELETE
