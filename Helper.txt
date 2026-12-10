@@ -13,5 +13,5 @@ Send basic DELETE Request:
 curl localhost:3000/charging-sessions -X DELETE
 
 Send POST Request with json body:
-curl --header "Content-Type: application/json" --request POST --data '{"username":"xyz","password":"xyz"}' http://localhost:3000/charging-sessions
+curl --header "Content-Type: application/json"   --request POST   --data '{"method": "M_Post", "entry": {"battery_size": 1000, "charge_before": 10, "charge_after": 60, "energy_cost": 5, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
 

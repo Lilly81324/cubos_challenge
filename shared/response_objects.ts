@@ -1,4 +1,4 @@
-import { entry } from './util.ts'
+import { entry } from './util'
 
 /**
  * Used to return the data for one specific entry

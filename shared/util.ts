@@ -15,6 +15,10 @@ export interface entry {
     cost: number
 }
 
+export interface entry_list {
+    entries: []
+}
+
 /**
  * Used to hold information for adding a new session entry
  * 
@@ -26,7 +30,6 @@ export interface entry {
  * charging_speed: how many kilowats are added to the battery (?per hour?) in kw(?/h?)
  */
 export interface post_entry {
-    date: number
     battery_size: number,
     charge_before: number,
     charge_after: number,

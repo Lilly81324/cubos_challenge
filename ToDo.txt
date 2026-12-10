@@ -3,4 +3,5 @@ Choose in which language notes should be
 Look into windows compatibility?
 Automation of server
 Writing example curl commands for the endpoint
-Try and make as much JS into TS as possible
+Make sure highestID is restored from existing data on server restart
+Verify databases content every time before reading or writing to it

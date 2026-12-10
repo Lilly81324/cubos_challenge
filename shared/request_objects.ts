@@ -1,4 +1,4 @@
-import { post_entry } from './util.ts'
+import { post_entry } from './util'
 
 export enum methods {
     M_Post = "post",
