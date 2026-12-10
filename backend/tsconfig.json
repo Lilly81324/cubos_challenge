@@ -22,6 +22,9 @@
     "noImplicitAny": false,
     "strictBindCallApply": false,
     "noFallthroughCasesInSwitch": false,
-    "noEmit": false
+    "noEmit": false,
+    "paths": {
+      "@shared/*" : ["../shared/*"]
+    }
   }
 }

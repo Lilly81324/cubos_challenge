@@ -7,6 +7,11 @@ import { handle_delete } from './handlers/handle_delete';
 import { handle_invalid_method } from './handlers/handle_invalid_method';
 import { IncomingMessage, ServerResponse } from "http";
 
+export function newIdGenerator(): number {
+    highestId++;
+    return (highestId)
+}
+
 // Creating server with endpoints at / and /charging-sessions
 export const handler = async (req: IncomingMessage, res: ServerResponse) => {
     console.log("Received ", req.method, " Request to ", req.url)
@@ -40,6 +45,9 @@ export const handler = async (req: IncomingMessage, res: ServerResponse) => {
 const port = 3000
 
 const server = createServer(handler)
+
+// Need to update this based on existing data in db
+export let highestId = -1
 
 server.listen((port), () => {
     console.log("Server up");
