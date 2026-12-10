@@ -70,7 +70,6 @@ function parse_post_to_entry(data: string, set_error: (msg: string) => void): po
         return (undefined);
     }
     const e = obj.entry
-    var errorMsg = "";
     if (!inputCheck(e.battery_size, "Battery Capacity", set_error, 0, Infinity))
         return (undefined);
     if (!inputCheck(e.charge_before, "Charge Before", set_error, 0, 100))
@@ -95,7 +94,33 @@ function parse_post_to_entry(data: string, set_error: (msg: string) => void): po
 }
 
 /**
- * Registers listeners to the Request, which will run async
+ * Sends 400 Response to Client with the given error message string
+ */
+function error_invalid_data(res: ServerResponse, error_msg: string): void {
+    console.log(`Invalid Post received: ${error_msg}`);
+    res.writeHead(400, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({
+        error_code: 400,
+        error_msg: error_msg
+    }));
+}
+
+/**
+ * Sends 500 Response to Client and complains that server is missing the database file
+ */
+function error_open_file(res: ServerResponse, error_msg: string): void {
+    console.warn("Error: Database file is missing. Please create one according to documentation.")
+    res.writeHead(500, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({
+        error_code: 500,
+        error_msg: `Internal Server Error: ${error_msg}`
+    }));
+
+}
+
+/**
+ * Registers listener for post request, which will run async
+ * Takes the given data and stores it as an entry in the database and sends that entry back to client
  * 
  * @param req Request listener object that came in
  * @param res Response listener object
@@ -109,24 +134,37 @@ export function handle_post(req: IncomingMessage, res: ServerResponse): void {
     req.on('end', () => {
         console.log("Finished reading: ", body)
 
-        // ToDo: Check for file existing
-        let fd = openSync('./content/database.json', 'r');
+        // Open file and load existing list to memory
+        let fd = 0;
+        try {
+            fd = openSync('./content/database.json', 'r');
+        }
+        catch (e) {
+            error_open_file(res, "Database file is missing or doesnt have read permissions");
+            return ;
+        }
         const raw_data = readFileSync(fd).toString();
         closeSync(fd);
-        // ToDo: This also needs proper error handling!!
-        const entry_list : entry_list = JSON.parse(raw_data);
 
+        // Verify files contents 
+        let entry_list: entry_list = {entries: []}
+        try {
+            entry_list = JSON.parse(raw_data);
+            if (!("entries" in entry_list) || !(Array.isArray(entry_list.entries)))
+                throw "error"
+        }
+        catch (e) {
+            console.log("Error parsing database");
+            error_open_file(res, "Database parsing has failed");
+            return ;
+        }
+
+        // Parse given content into stored object
         let error_msg = "";
         let set_error = (msg: string) => {error_msg = msg};
         const post_entry: post_entry | undefined = parse_post_to_entry(body, set_error)
-        console.log("Outer Scoper err msg: ", error_msg)
         if (!post_entry) {
-            console.log(`Invalid Post received: ${error_msg}`);
-            res.writeHead(400, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({
-                error_code: 400,
-                error_msg: error_msg
-            }));
+            error_invalid_data(res, error_msg)
             return ;
         }
 
@@ -134,16 +172,21 @@ export function handle_post(req: IncomingMessage, res: ServerResponse): void {
         const new_entry = entry_calculator(post_entry)
 
         // Add Entry to Array
-        console.log("List: ", entry_list);
-        console.log("New Enty: ", new_entry)
+        console.log("New Entry added: ", new_entry)
         entry_list.entries.push(new_entry);
 
         // Write Array to file
-        fd = openSync('./content/database.json', 'w');
+        try {
+            fd = openSync('./content/database.json', 'w');
+        }
+        catch (e) {
+            error_open_file(res, "Database file is missing or doesnt have write permissions");
+            return ;
+        }
         writeFileSync(fd, JSON.stringify(entry_list, null, 4), 'utf8')
         closeSync(fd);
 
-        // Send single response
+        // Send single entry response
         const response_obj: get_response = {
             entry: new_entry
         }
