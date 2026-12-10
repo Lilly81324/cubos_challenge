@@ -1,0 +1,6 @@
+Problem: I have never done forms in any shape.
+That always was Vlads are in webserv.
+
+I can make a button run static js code on click.
+I can make javascript code run once with the script tag.
+I can import javascript from another file through the use of src.
