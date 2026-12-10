@@ -48,6 +48,13 @@
             "charge_time": 10,
             "total_charge": 500,
             "cost": 2500
+        },
+        {
+            "id": 0,
+            "date": 1796909873.287,
+            "charge_time": 10,
+            "total_charge": 500,
+            "cost": 2500
         }
     ]
 }

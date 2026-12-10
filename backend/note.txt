@@ -51,3 +51,6 @@ Its just gonna add bloat to have another ts setup on top of everything.
 This https://www.webdevtutor.net/blog/typescript-include-file-outside-rootdir seemed like a good approach,
 however it seems like that only satisfies vscode, and the actual compiler does not allow accessing outside rootDir.
 Seems like I will just have to make sure the files are the same at buildtime, maybe by copying
+
+Its a bit annoying that I cant just store the database as an array,
+cause json is for objects, so the object must have a member which is an array. :c

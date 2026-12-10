@@ -1,5 +1,5 @@
-import { post_entry, entry } from './communication/util'
-import { newIdGenerator } from './index'
+import { post_entry, entry } from '../communication/util'
+import { newIdGenerator } from '../index'
 
 
 /**

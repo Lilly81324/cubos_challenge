@@ -1,22 +1,9 @@
 import { IncomingMessage, ServerResponse } from 'http';
-import { readFileSync, openSync, closeSync, writeFileSync } from 'fs'
-import { entry, post_entry, entry_list } from '../communication/util'
-import { entry_calculator } from '../entry_calculator'
+import { post_entry, entry_list } from '../communication/util'
 import { get_response } from '../communication/response_objects'
-
-/**
- * Creates a minimal post_entry object
- */
-function make_base_entry(): post_entry {
-    return ({
-        date: 0,
-        battery_size: 0,
-        charge_before: 0,
-        charge_after: 0,
-        energy_cost: 0,
-        charging_speed: 0
-    })
-}
+import { entry_calculator } from '../util/entry_calculator'
+import { load_database } from '../util/load_database'
+import { save_database } from '../util/save_database'
 
 /**
  * Checks if given input value is defined, numeric and in bounds and returns true if valid
@@ -62,7 +49,14 @@ function inputCheck(
  * @param set_error function used to set an error message from an outer scope
  */
 function parse_post_to_entry(data: string, set_error: (msg: string) => void): post_entry | undefined {
-    const post = make_base_entry();
+    const post = {
+        date: 0,
+        battery_size: 0,
+        charge_before: 0,
+        charge_after: 0,
+        energy_cost: 0,
+        charging_speed: 0
+    }
     
     const obj = JSON.parse(data);
     if (!obj || !obj.entry) {
@@ -106,19 +100,6 @@ function error_invalid_data(res: ServerResponse, error_msg: string): void {
 }
 
 /**
- * Sends 500 Response to Client and complains that server is missing the database file
- */
-function error_open_file(res: ServerResponse, error_msg: string): void {
-    console.warn("Error: Database file is missing. Please create one according to documentation.")
-    res.writeHead(500, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({
-        error_code: 500,
-        error_msg: `Internal Server Error: ${error_msg}`
-    }));
-
-}
-
-/**
  * Registers listener for post request, which will run async
  * Takes the given data and stores it as an entry in the database and sends that entry back to client
  * 
@@ -128,36 +109,14 @@ function error_open_file(res: ServerResponse, error_msg: string): void {
 export function handle_post(req: IncomingMessage, res: ServerResponse): void {
     let body = '';
     req.on('data', chunk => {
-        console.log("Received chunk data")
         body += chunk.toString();
     })
     req.on('end', () => {
-        console.log("Finished reading: ", body)
 
-        // Open file and load existing list to memory
-        let fd = 0;
-        try {
-            fd = openSync('./content/database.json', 'r');
-        }
-        catch (e) {
-            error_open_file(res, "Database file is missing or doesnt have read permissions");
+        // Load Database from file
+        const entry_list: undefined | entry_list = load_database(res);
+        if (!entry_list)
             return ;
-        }
-        const raw_data = readFileSync(fd).toString();
-        closeSync(fd);
-
-        // Verify files contents 
-        let entry_list: entry_list = {entries: []}
-        try {
-            entry_list = JSON.parse(raw_data);
-            if (!("entries" in entry_list) || !(Array.isArray(entry_list.entries)))
-                throw "error"
-        }
-        catch (e) {
-            console.log("Error parsing database");
-            error_open_file(res, "Database parsing has failed");
-            return ;
-        }
 
         // Parse given content into stored object
         let error_msg = "";
@@ -176,15 +135,8 @@ export function handle_post(req: IncomingMessage, res: ServerResponse): void {
         entry_list.entries.push(new_entry);
 
         // Write Array to file
-        try {
-            fd = openSync('./content/database.json', 'w');
-        }
-        catch (e) {
-            error_open_file(res, "Database file is missing or doesnt have write permissions");
+        if (!save_database(res, entry_list))
             return ;
-        }
-        writeFileSync(fd, JSON.stringify(entry_list, null, 4), 'utf8')
-        closeSync(fd);
 
         // Send single entry response
         const response_obj: get_response = {
