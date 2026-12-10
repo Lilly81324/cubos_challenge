@@ -10,9 +10,9 @@ Step 2: Curl Tests
 - [x] Add seperate end point /charging-sessions
 
 Step 3: Backend Setup
-- [ ] Set up backend to save and load data from central json file
-- [ ] Set up post, get and delete method functions to handle entries to the json object
-- [ ] Set up error cases and their response messages
+- [x] Set up backend to save and load data from central json file
+- [x] Set up post, get and delete method functions to handle entries to the json object
+- [x] Set up error cases and their response messages
 
 Step 4: Basic Web Presence
 - [ ] Create html file served as root on out endpoint
