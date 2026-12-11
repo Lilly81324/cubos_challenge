@@ -36,6 +36,18 @@ function verify_url(url: string | undefined, method: string | undefined, setUrlI
 // Creating server with endpoints at / and /charging-sessions
 export const handler = async (req: IncomingMessage, res: ServerResponse) => {
     console.log("Received ", req.method, " Request to ", req.url)
+
+    // For CORS Compliance
+    res.appendHeader("Access-Control-Allow-Origin", "*")
+    res.appendHeader("Access-Control-Allow-Methods", "DELETE, POST, GET, OPTIONS")
+    res.appendHeader("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With")
+    if (req.method == "OPTIONS") {
+        res.writeHead(200);
+        res.end();
+        console.log("Created Options response");
+        return
+    }
+
     if (req.method == "GET" && req.url == "/") {
         serve_homepage(req, res);
         return ;

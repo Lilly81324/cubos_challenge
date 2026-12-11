@@ -4,3 +4,43 @@ That always was Vlads are in webserv.
 I can make a button run static js code on click.
 I can make javascript code run once with the script tag.
 I can import javascript from another file through the use of src.
+I can use javascript to edit html elements by marking them with an id,
+and accessing them through document.getElementById()
+
+Problem: The Http request goes from client to server,
+but the responses Headers and body are gone.
+I found the exact issue here:
+https://stackoverflow.com/questions/48413050/missing-headers-in-fetch-response
+Which suggested using "access-control-expose-headers" on the server.
+However this doesnt seem to add up. MDN says "Only the CORS-safelisted response headers are exposed by default"
+But on the linked StackOverflow Page, Raj says that Content-Type is one of theese.
+So there shouldnt be any issue i would think. :c
+This is also confirmed in https://developer.mozilla.org/de/docs/Glossary/CORS-safelisted_response_header
+So what gives.
+Yeah okay its what i though, apparently using "no-cors" to bypass cors locks me into using only very specific headers,
+as written here: https://stackoverflow.com/questions/78177191/javascript-fetch-unable-to-set-content-type-header-to-application-json
+And replacing "no-cors" with "cors" just leads back to a CORS error.
+I wonder if I can say on the server that CORS is allowed or something like that.
+
+Usually I would solve this issue by hosting the page and backend from the same application,
+but since we arent supposed to use any Framework for hosting, I assume that this isnt intended.
+
+The way I understand CORS, it is enabled by default and means that only things coming from the same origin may access local resources.
+So our localhost:3000 is not the same origin as the html file.
+But since I am not allowed to host the html file, I cant literally put them in the same origin.
+According to this one user on stackoverflow, attempting what I think i have to do,
+is impossible by design. 
+https://stackoverflow.com/questions/48362093/cors-request-blocked-in-locally-opened-html-file
+
+Now it seems like I am supposed to host the html file after all?
+But the task sheet says no framework or build schritt.
+
+Managed to host the file with http-server.
+
+I managed to fix the CORS issue.
+First of all, an Options Request MUST be answered with a 200 OK,
+so the website knows that access is possible and not CORS restricted.
+Second of all, I must specify the allowed headers after all, despite them supposedly being allowed by default.
+And third of all I need to add the "Access-Control-Allow-Origin" Header as expected.
+Big Credit to: https://stackoverflow.com/questions/53298478/has-been-blocked-by-cors-policy-response-to-preflight-request-doesn-t-pass-acce/53304135#53304135
+
