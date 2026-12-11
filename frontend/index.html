@@ -1,7 +1,14 @@
 <!DOCTYPE html>
 <html>
-<body>
-
+<body id="body">
+<style>
+.entryDiv {
+  width: 10%;
+  border: 5px outset #646464;
+  background-color: rgb(184, 214, 224);
+  text-align: left;
+}
+</style>
 
 <h1>My First Heading</h1>
 <p>My first paragraph.</p>
@@ -14,6 +21,16 @@
   <button type="submit">Submit Form</button>
   <button type="reset">Reset Form</button>
 </form>
+<br>
+<button id="getRequest">Get Entries</button>
+<div class="entryDiv">
+  <h2>Eintrag Nummer: </h2>
+  <h3>Datum: </h3>
+  <p>Geladen: </p>
+  <p>Kosten:</p>
+  <p>Ladedauer:</p>
+</div>
+
 <script src="./test_script.js">
 </script>
 

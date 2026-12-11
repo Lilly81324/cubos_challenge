@@ -6,13 +6,6 @@
             "charge_time": 10,
             "total_charge": 1000,
             "cost": 15000
-        },
-        {
-            "id": 2,
-            "date": 1796951347.705,
-            "charge_time": 0.0016666666666666668,
-            "total_charge": 0.01,
-            "cost": 0.04
         }
     ]
 }

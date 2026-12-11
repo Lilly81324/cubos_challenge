@@ -44,3 +44,8 @@ Second of all, I must specify the allowed headers after all, despite them suppos
 And third of all I need to add the "Access-Control-Allow-Origin" Header as expected.
 Big Credit to: https://stackoverflow.com/questions/53298478/has-been-blocked-by-cors-policy-response-to-preflight-request-doesn-t-pass-acce/53304135#53304135
 
+Meh, Response doesnt come back as a nice body string for some reason.
+Even though I can see the data in the Browsers Network Tab. :c
+Nvm there is a .json() method
+https://developer.mozilla.org/en-US/docs/Web/API/Response/json
+I was afraid I'd have to manually read from stream, phew
