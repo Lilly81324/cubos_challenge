@@ -15,10 +15,10 @@ Step 3: Backend Setup
 - [x] Set up error cases and their response messages
 
 Step 4: Basic Web Presence
-- [ ] Create html file served as root on out endpoint
-- [ ] Add Script running on the page
-- [ ] Add Fields for Akkugröße, Ladestand (von), Ladestand (bis), Strompreis und Ladeleistung
-- [ ] Add button to submit field data, also adds the date as a field
+- [x] Create html file served as root on out endpoint
+- [x] Add Script running on the page
+- [x] Add Fields for Akkugröße, Ladestand (von), Ladestand (bis), Strompreis und Ladeleistung
+- [x] Add button to submit field data
 - [ ] Add button for requesting all the sessions stored on backend
 - [ ] Add Field and Button that takes an Id and deletes said entry on backend
 

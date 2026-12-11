@@ -1,0 +1,35 @@
+Head:
+    Includes Css file
+
+Body:
+    Form for Posts <form>
+        Akkugröße field -> <input type=number>
+        Akku vorher field -> <input type=number>
+        Akku nachher field -> <input type=number>
+        Strompreis field -> <input type=number>
+        Ladeleistung field -> <input type=number>
+        Submit button -> <button type=submit>
+            Javascript executes on page load and hooks listener to button,
+            which gets the forms data and uses a FormData object to parse into object.
+            Object then is sent to backend as post request
+        Reset button -> <button type=reset>
+    Form for deleting entry <form>
+        Id field -> <input type=number>
+        Submit button -> <button type=submit>
+            Javascript executes on page load and hooks listener to button,
+            which gets the forms data and uses a FormData object to parse into object.
+            Object then is sent to backend as delete request
+        Reset button -> <button type=reset>
+    Entry Section <div>
+        Text "Ladevorgang Einträge"
+        Text daneben mit dem letzten Datum zu dem Daten abgerufen wurden.
+        Feld darunter, div mit overflow scroll or auto
+            Multiple Fields, max 5 per row, then continuing in the next column.
+                Each Field has a #number in the top left in small
+                Then it has the date in SS/MM/HH, DD/MM/YYYY
+                Then Geladen: and the amount of charge in the entry
+                Then Ladedauer: etc.
+                Then Kosten: etc.
+
+
+

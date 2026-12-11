@@ -5,3 +5,4 @@ Automation of server
 Writing example curl commands for the endpoint
 Make sure highestID is restored from existing data on server restart
 Verify databases content every time before reading or writing to it
+Make buttons on page become unclickable until Response comes back

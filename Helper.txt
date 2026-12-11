@@ -21,6 +21,11 @@ http-server
 then head to http://localhost:8080
 
 
+Installing dependencies for project:
+tsc:
+sudo apt install node-typescript -y
+sudo apt install node-http-server -y    
+
 
 Test Cases:
 
