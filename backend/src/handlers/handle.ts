@@ -47,7 +47,6 @@ export const handler = async (req: IncomingMessage, res: ServerResponse) => {
         console.log("Created Options response");
         return
     }
-
     if (req.method == "GET" && req.url == "/") {
         serve_homepage(req, res);
         return ;

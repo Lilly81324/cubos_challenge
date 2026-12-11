@@ -1,67 +1,18 @@
 {
     "entries": [
         {
-            "id": 0,
-            "date": 1796932166.834,
-            "charge_time": 10,
-            "total_charge": 500,
-            "cost": 2500
-        },
-        {
-            "id": 0,
-            "date": 1796932185.584,
-            "charge_time": 10,
-            "total_charge": 500,
-            "cost": 2500
-        },
-        {
-            "id": 0,
-            "date": 1796933270.829,
-            "charge_time": 10,
-            "total_charge": 500,
-            "cost": 2500
-        },
-        {
-            "id": 0,
-            "date": 1796946970.499,
-            "charge_time": 10,
-            "total_charge": 500,
-            "cost": 2500
-        },
-        {
             "id": 1,
-            "date": 1796946997.234,
+            "date": 1796951018.72,
             "charge_time": 10,
-            "total_charge": 500,
-            "cost": 2500
+            "total_charge": 1000,
+            "cost": 15000
         },
         {
             "id": 2,
-            "date": 1796946997.667,
-            "charge_time": 10,
-            "total_charge": 500,
-            "cost": 2500
-        },
-        {
-            "id": 3,
-            "date": 1796946997.982,
-            "charge_time": 10,
-            "total_charge": 500,
-            "cost": 2500
-        },
-        {
-            "id": 4,
-            "date": 1796946998.219,
-            "charge_time": 10,
-            "total_charge": 500,
-            "cost": 2500
-        },
-        {
-            "id": 5,
-            "date": 1796946998.487,
-            "charge_time": 10,
-            "total_charge": 500,
-            "cost": 2500
+            "date": 1796951347.705,
+            "charge_time": 0.0016666666666666668,
+            "total_charge": 0.01,
+            "cost": 0.04
         }
     ]
 }
