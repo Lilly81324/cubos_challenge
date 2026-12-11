@@ -49,3 +49,14 @@ Even though I can see the data in the Browsers Network Tab. :c
 Nvm there is a .json() method
 https://developer.mozilla.org/en-US/docs/Web/API/Response/json
 I was afraid I'd have to manually read from stream, phew
+
+Problem:
+Html doesnt allow placing elements side by side.
+But i can make a parent container, and make 2 children divs in that one.
+Problem: If I make parent and both childrens position relative, the children are placed below each other.
+Switching the childrens position to sbolute seems to make the parent container "empty",
+as in, I can see it no longer wrapping around the child containers.
+So it seems to me like making positions absolute means they need to be told their dimensions to extend properly
+Found this video, which seems promising:
+https://www.youtube.com/watch?v=JYfiaSKeYhE
+Yeppers, display: grid solves basically all formatting issues.

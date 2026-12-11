@@ -4,86 +4,84 @@
   <link rel="stylesheet" type="text/css" href="styles.css">
 </head>
 <body id="body">
-<style>
-.entryDiv {
-  width: 10%;
-  border: 5px outset #646464;
-  background-color: rgb(184, 214, 224);
-  text-align: left;
-}
-</style>
+  <style>
+  .entryDiv {
+    width: 10%;
+    border: 5px outset #646464;
+    background-color: rgb(184, 214, 224);
+    text-align: left;
+  }
+  </style>
 
-<h1>My First Heading</h1>
-<p>My first paragraph.</p>
-<form method="POST" id="postForm" action="">
-  Akkugröße: <input type="number" name="battery_size">kWh<br>
-  Ladestand vorher: <input type="number" name="charge_before">%<br>
-  Ladestand nacher: <input type="number" name="charge_after">%<br>
-  Strompreis: <input type="number" name="energy_cost">€/kWh<br>
-  Ladeleistung: <input type="number" name="charging_speed">kWh<br>
-  <button type="submit">Submit Form</button>
-  <button type="reset">Reset Form</button>
-</form>
-<br>
-<button id="getRequest">Get Entries</button>
-<div class="entryDiv">
-  <h2>Eintrag Nummer: </h2>
-  <h3>Datum: </h3>
-  <p>Geladen: </p>
-  <p>Kosten:</p>
-  <p>Ladedauer:</p>
-</div>
-<div width="15%">
-  <svg width="20%" viewBox="0 0 56 18">
-    <text x="0" y="15">Fit Meeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee</text>
-  </svg>
-</div>
-
-// Source - https://stackoverflow.com/q/4646708
-// Posted by David
-// Retrieved 2026-12-11, License - CC BY-SA 2.5
-<div class="EntryContainer">
-  <div class="FixedHeightContainer">
-    <h2>Title</h2>
-    <div class="Content">
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
-      ..blah blah blah...
+  <h1>My First Heading</h1>
+  <p>My first paragraph.</p>
+  <div class="EditContainer">
+    <div>
+      <form method="POST" id="postForm" action="" class="PostForm">
+        Akkugröße:<input type="number" name="battery_size"><b>kWh</b>
+        Ladestand vorher: <input type="number" name="charge_before"><b>%</b>
+        Ladestand nacher: <input type="number" name="charge_after"><b>%</b>
+        Strompreis: <input type="number" name="energy_cost"><b>€/kWh</b>
+        Ladeleistung: <input type="number" name="charging_speed"><b>kWh</b>
+        <b></b>
+        <button type="submit">Add Entry</button>
+        <button type="reset">Clear</button>
+      </form>
+    </div>
+    <div class="DeleteContainer">
+      <form method="POST" id="postForm" action="" class="DeleteForm">
+        ID: <input type="number" name="id"><b>kWh</b>
+        <b></b>
+        <button type="submit">Delete Entry</button>
+        <button type="reset">Clear</button>
+      </form>
     </div>
   </div>
-</div>
+  <br>
+  <button id="getRequest">Get Entries</button>
+  <div class="entryDiv">
+    <h2>Eintrag Nummer: </h2>
+    <h3>Datum: </h3>
+    <p>Geladen: </p>
+    <p>Kosten:</p>
+    <p>Ladedauer:</p>
+  </div>
+  <div width="15%">
+    <svg width="20%" viewBox="0 0 56 18">
+      <text x="0" y="15">Fit Meeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee</text>
+    </svg>
+  </div>
 
-<script src="./test_script.js">
-</script>
+  // Source - https://stackoverflow.com/q/4646708
+  // Posted by David
+  // Retrieved 2026-12-11, License - CC BY-SA 2.5
+  <div class="EntryContainer">
+    <div class="FixedHeightContainer">
+      <h2 class="entryDate">Title</h2><h5>number</h5>
+      <div class="Content">
+        ..blah blah blah...
+        ..blah blah blah...
+        ..blah blah blah...
+        ..blah blah blah...
+        ..blah blah blah...
+        ..blah blah blah...
+        ..blah blah blah...
+        ..blah blah blah...
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-container">
+    <div class="item">Item 1</div>
+    <div class="item">Item 2</div>
+    <div class="item">Item 3</div>
+    <div class="item">Item 4</div>
+    <div class="item">Item 5</div>
+    <div class="item">Item 6</div>
+  </div>
+
+  <script src="./test_script.js">
+  </script>
 
 </body>
 </html>
