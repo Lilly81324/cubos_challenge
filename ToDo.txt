@@ -6,7 +6,7 @@ Writing example curl commands for the endpoint
 Verify databases content every time before reading or writing to it
 Make buttons on page become unclickable until Response comes back
 Make Headers for the 3 fields of the frontend
-Write down that frontend time is in Berling timezones
+Write down that frontend time is in Berling timezones and decimals are done with a dot
 Add Handling for failed Get Request
 Add handling for failed delete request
 Add handling for failed post request

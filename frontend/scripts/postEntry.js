@@ -1,3 +1,5 @@
+import { getEntries } from './getEntries.js';
+
 export function postEntry(event, form) {
     event.preventDefault();
     var formData = new FormData(form);
@@ -15,6 +17,7 @@ export function postEntry(event, form) {
         body: JSON.stringify(wrapper_obj)
         })
         .then((response) => {
-            console.log("Succesfully posted ", response.json(), " to server")
+            console.log("Succesfully posted ", response.json(), " to server");
+            getEntries();
         });
 }

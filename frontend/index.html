@@ -9,11 +9,11 @@
   <div class="EditContainer">
     <div class="PostContainer">
       <form method="POST" id="postForm" action="" class="PostForm">
-        Akkugröße:<input type="number" name="battery_size"><b>kWh</b>
-        Ladestand vorher: <input type="number" name="charge_before"><b>%</b>
-        Ladestand nacher: <input type="number" name="charge_after"><b>%</b>
-        Strompreis: <input type="number" name="energy_cost"><b>€/kWh</b>
-        Ladeleistung: <input type="number" name="charging_speed"><b>kWh</b>
+        Akkugröße:<input type="number" name="battery_size" step="any"><b>kWh</b>
+        Ladestand vorher: <input type="number" name="charge_before" step="any"><b>%</b>
+        Ladestand nacher: <input type="number" name="charge_after" step="any"><b>%</b>
+        Strompreis: <input type="number" name="energy_cost"  step="0.01"><b>€/kWh</b>
+        Ladeleistung: <input type="number" name="charging_speed" step="any"><b>kWh</b>
         <b></b>
         <button type="submit">Add Entry</button>
         <button type="reset">Clear</button>

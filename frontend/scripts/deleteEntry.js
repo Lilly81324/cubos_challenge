@@ -1,3 +1,5 @@
+import { getEntries } from './getEntries.js';
+
 export function deleteEntry(event, form) {
     event.preventDefault();
     var formData = new FormData(form);
@@ -12,6 +14,7 @@ export function deleteEntry(event, form) {
         )
         .then((data) => {
             document.getElementById("DeleteResponse").innerHTML = `${data.message} #${data.id}`;
-            console.log("Succesfully deleted ", response.json(), " to server")
+            console.log("Succesfully deleted entry", data.id, " to server");
+            getEntries();
         });
 }
