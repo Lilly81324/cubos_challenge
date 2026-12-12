@@ -57,21 +57,32 @@ Retrieved 2026-12-11, License - CC BY-SA 2.5
 .EntryContainer
 {
     position:relative;
-    background-color: aquamarine;
+    background-color: blue;
     height: 25%;
     width: 100%;
     overflow: auto;
     gap: 1em;
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
-    max-height: 450px;
+    max-height: 500px;
 }
 
 .Entry
 {
     padding: 2%;
     margin: 4%;
+    border-radius: 15px;
     position: relative;
-    background-color: bisque;
+    background-color: lightskyblue;
     overflow:auto;
+}
+
+.EntryId{
+    text-align: right;
+    margin: 0;
+    margin-bottom: 10px
+}
+
+.EntryText{
+    margin: 6px;
 }
