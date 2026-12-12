@@ -3,14 +3,12 @@ Choose in which language notes should be
 Look into windows compatibility?
 Automation of server
 Writing example curl commands for the endpoint
-Make sure highestID is restored from existing data on server restart
 Verify databases content every time before reading or writing to it
 Make buttons on page become unclickable until Response comes back
 Make Headers for the 3 fields of the frontend
 Write down that frontend time is in Berling timezones
 Add Handling for failed Get Request
-Add handling for Delete Request
 Add handling for failed delete request
 Add handling for failed post request
 Make buttons become unpressable while request hangs
-Make Get behaviour much safer
+Make frontend behaviour much safer
