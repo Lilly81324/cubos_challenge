@@ -6,6 +6,7 @@ Retrieved 2026-12-11, License - CC BY-SA 2.5
 
 .EditContainer {
     background-color: blue;
+    border-radius: 15px;
     position: relative;
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -16,6 +17,7 @@ Retrieved 2026-12-11, License - CC BY-SA 2.5
 
 .PostForm {
     background-color: lightskyblue;
+    border-radius: 15px;
     position: relative;
     padding: 2%;
     margin: 2%;
@@ -28,6 +30,7 @@ Retrieved 2026-12-11, License - CC BY-SA 2.5
 
 .DeleteContainer {
     background-color: lightskyblue ;
+    border-radius: 15px;
     position: relative;
     margin: 2%;
     padding: 2%;
@@ -57,6 +60,7 @@ Retrieved 2026-12-11, License - CC BY-SA 2.5
 .EntryContainer
 {
     position:relative;
+    border-radius: 15px;
     background-color: blue;
     height: 25%;
     width: 100%;

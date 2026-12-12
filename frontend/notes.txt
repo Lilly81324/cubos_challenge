@@ -85,3 +85,6 @@ I tried
 But since the width already behaves correctly, I dont need that code,
 and the height seems to scale at a different magnitude then simple multiplication would allow for.
 Besides, this page has other issues with scaling, and this level of overdesigning is hardly part of the task.
+
+I just learnt that I can selecte an element in the Elements Section of the Inspector,
+and then print it out by using $0 as a var in the console :D

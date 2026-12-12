@@ -101,7 +101,7 @@ function error_invalid_data(res: ServerResponse, error_msg: string): void {
     res.writeHead(400, { 'Content-Type': 'application/json' });
     const error_obj: error_response = {
         code: 400,
-        message: `Internal Server Error: ${error_msg}`
+        message: `Bad Request: ${error_msg}`
     }
     res.end(JSON.stringify(error_obj));
 }

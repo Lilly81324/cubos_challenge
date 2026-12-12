@@ -33,7 +33,7 @@ function error_malformed_id(res: ServerResponse, url_id: string) {
     res.writeHead(400, { 'Content-Type': 'application/json' });
     const error_obj: error_response = {
         code: 400,
-        message: `Invalid Data Error: Given id to delete is malformed: [${url_id}]`
+        message: `Bad Request: Given id to delete is malformed: [${url_id}]`
     }
     res.end(JSON.stringify(error_obj));
 }

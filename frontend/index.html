@@ -20,13 +20,13 @@
       </form>
     </div>
     <div class="DeleteContainer">
-      <form method="POST" id="postForm" action="" class="DeleteForm">
-        ID: <input type="number" name="id"><b>kWh</b>
+      <form method="POST" id="deleteForm" action="" class="DeleteForm">
+        ID: <input type="number" name="delete_id"><b>kWh</b>
         <b></b>
         <button type="submit">Delete Entry</button>
         <button type="reset">Clear</button>
       </form>
-      <div class="DeleteResponse">
+      <div class="DeleteResponse" id="DeleteResponse">
         No response yet
       </div>
     </div>
@@ -34,115 +34,14 @@
   <br>
   <button id="getRequest">Get Entries</button>
   <div class="EntryContainer" id="EntryContainer">
-    <div class="Entry">
-      <h2>Eintrag Nummer: </h2>
-      <h3>Datum: </h3>
-      <p>Geladen: </p>
-      <p>Kosten:</p>
-      <p>Ladedauer:</p>
-    </div>
-    <div class="Entry">
-      <h2>Eintrag Nummer: </h2>
-      <h3>Datum: </h3>
-      <p>Geladen: </p>
-      <p>Kosten:</p>
-      <p>Ladedauer:</p>
-    </div>
-    <div class="Entry">
-      <h2>Eintrag Nummer: </h2>
-      <h3>Datum: </h3>
-      <p>Geladen: </p>
-      <p>Kosten:</p>
-      <p>Ladedauer:</p>
-    </div>
-    <div class="Entry">
-      <h2>Eintrag Nummer: </h2>
-      <h3>Datum: </h3>
-      <p>Geladen: </p>
-      <p>Kosten:</p>
-      <p>Ladedauer:</p>
-    </div>
-    <div class="Entry">
-      <h2>Eintrag Nummer: </h2>
-      <h3>Datum: </h3>
-      <p>Geladen: </p>
-      <p>Kosten:</p>
-      <p>Ladedauer:</p>
-    </div>
-    <div class="Entry">
-      <h2>Eintrag Nummer: </h2>
-      <h3>Datum: </h3>
-      <p>Geladen: </p>
-      <p>Kosten:</p>
-      <p>Ladedauer:</p>
-    </div>
-    <div class="Entry">
-      <h2>Eintrag Nummer: </h2>
-      <h3>Datum: </h3>
-      <p>Geladen: </p>
-      <p>Kosten:</p>
-      <p>Ladedauer:</p>
-    </div>
-    <div class="Entry">
-      <h2>Eintrag Nummer: </h2>
-      <h3>Datum: </h3>
-      <p>Geladen: </p>
-      <p>Kosten:</p>
-      <p>Ladedauer:</p>
-    </div>
-    <div class="Entry">
-      <h2>Eintrag Nummer: </h2>
-      <h3>Datum: </h3>
-      <p>Geladen: </p>
-      <p>Kosten:</p>
-      <p>Ladedauer:</p>
-    </div>
-    <div class="Entry">
-      <h2>Eintrag Nummer: </h2>
-      <h3>Datum: </h3>
-      <p>Geladen: </p>
-      <p>Kosten:</p>
-      <p>Ladedauer:</p>
-    </div>
-    <div class="Entry">
-      <h2>Eintrag Nummer: </h2>
-      <h3>Datum: </h3>
-      <p>Geladen: </p>
-      <p>Kosten:</p>
-      <p>Ladedauer:</p>
-    </div>
-    <div class="Entry">
-      <h2>Eintrag Nummer: </h2>
-      <h3>Datum: </h3>
-      <p>Geladen: </p>
-      <p>Kosten:</p>
-      <p>Ladedauer:</p>
-    </div>
-    <div class="Entry">
-      <h2>Eintrag Nummer: </h2>
-      <h3>Datum: </h3>
-      <p>Geladen: </p>
-      <p>Kosten:</p>
-      <p>Ladedauer:</p>
-    </div>
-    <div class="Entry">
-      <h2>Eintrag Nummer: </h2>
-      <h3>Datum: </h3>
-      <p>Geladen: </p>
-      <p>Kosten:</p>
-      <p>Ladedauer:</p>
-    </div>
-    <div class="Entry">
-      <h2>Eintrag Nummer: </h2>
-      <h3>Datum: </h3>
-      <p>Geladen: </p>
-      <p>Kosten:</p>
-      <p>Ladedauer:</p>
-    </div>
+    <b>
+      No Entries requested yet.
+      The Server is probably down. 
+    </b>
   </div>
 
-  <script src="./test_script.js">
-  </script>
+  <script src="./scripts/getEntries.js" type="module"></script>
+  <script src="./scripts/test_script.js" type="module"></script>
 
 </body>
 </html>

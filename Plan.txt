@@ -19,7 +19,7 @@ Step 4: Basic Web Presence
 - [x] Add Script running on the page
 - [x] Add Fields for Akkugröße, Ladestand (von), Ladestand (bis), Strompreis und Ladeleistung
 - [x] Add button to submit field data
-- [ ] Add button for requesting all the sessions stored on backend
+- [x] Add button for requesting all the sessions stored on backend
 - [ ] Add Field and Button that takes an Id and deletes said entry on backend
 
 Step 5:

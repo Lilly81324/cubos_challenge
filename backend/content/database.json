@@ -22,34 +22,6 @@
             "cost": 17000
         },
         {
-            "id": 0,
-            "date": 1797103863.462,
-            "charge_time": 1.5,
-            "total_charge": 300,
-            "cost": 3600
-        },
-        {
-            "id": 1,
-            "date": 1797103889.302,
-            "charge_time": 1.5,
-            "total_charge": 300,
-            "cost": 3600
-        },
-        {
-            "id": 2,
-            "date": 1797103889.464,
-            "charge_time": 1.5,
-            "total_charge": 300,
-            "cost": 3600
-        },
-        {
-            "id": 3,
-            "date": 1797103889.608,
-            "charge_time": 1.5,
-            "total_charge": 300,
-            "cost": 3600
-        },
-        {
             "id": 4,
             "date": 1797103889.777,
             "charge_time": 1.5,
