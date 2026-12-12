@@ -64,3 +64,6 @@ Yeppers, display: grid solves basically all formatting issues.
 For some reason, my laptop cannot boot the backend because something is wrong with the tsc version.
 It is also running a really old version of npm for some reason.
 I tried to update it and audit the 3 vulnearbilities, but that made it so now there are 30.
+
+I want to make a grid of entries for each entry given back from the database,
+but grids grow in size dynamically, so overflow auto doesnt work.

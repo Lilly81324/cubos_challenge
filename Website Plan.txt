@@ -20,13 +20,16 @@ Body:
             which gets the forms data and uses a FormData object to parse into object.
             Object then is sent to backend as delete request
         Reset button -> <button type=reset>
-    Entry Section <div>
-        Text "Ladevorgang Einträge"
-        Text daneben mit dem letzten Datum zu dem Daten abgerufen wurden.
-        Feld darunter, div mit overflow scroll or auto
-            Multiple Fields, max 5 per row, then continuing in the next column.
-                Each Field has a #number in the top left in small
-                Then it has the date in SS/MM/HH, DD/MM/YYYY
+    Entry Container<div>
+        Text Section <div>, grid, 2 columns
+            Text "Ladevorgang Einträge" as <h1>
+            Text daneben mit dem letzten Datum zu dem Daten abgerufen wurden.
+        Entry Section <div> overflow auto
+          Multiple Fields, max 5 per row, then continuing in the next column.
+          Gets child nodes added as more entries come in
+            Entry node <div>
+                A text field with text centered right <b>
+                The date in SS/MM/HH, DD/MM/YYYY
                 Then Geladen: and the amount of charge in the entry
                 Then Ladedauer: etc.
                 Then Kosten: etc.

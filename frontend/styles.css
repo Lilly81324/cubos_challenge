@@ -54,12 +54,23 @@ Retrieved 2026-12-11, License - CC BY-SA 2.5
     margin: 2%;
 }
 
+.EntryContainer
+{
+    position:relative;
+    background-color: aquamarine;
+    height: 25%;
+    width: 100%;
+    overflow: auto;
+    gap: 1em;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+}
 
-.EntryContainer {
-    float: left;
-    left: 5%;
+.Entry
+{
+    margin: 1%;
+    padding: 1%;
+    position: relative;
     background-color: bisque;
     overflow:auto;
-    height: 40%;
-    width: 90%;
 }
