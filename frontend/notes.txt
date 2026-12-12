@@ -60,3 +60,7 @@ So it seems to me like making positions absolute means they need to be told thei
 Found this video, which seems promising:
 https://www.youtube.com/watch?v=JYfiaSKeYhE
 Yeppers, display: grid solves basically all formatting issues.
+
+For some reason, my laptop cannot boot the backend because something is wrong with the tsc version.
+It is also running a really old version of npm for some reason.
+I tried to update it and audit the 3 vulnearbilities, but that made it so now there are 30.
