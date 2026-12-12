@@ -64,12 +64,13 @@ Retrieved 2026-12-11, License - CC BY-SA 2.5
     gap: 1em;
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    max-height: 450px;
 }
 
 .Entry
 {
-    margin: 1%;
-    padding: 1%;
+    padding: 2%;
+    margin: 4%;
     position: relative;
     background-color: bisque;
     overflow:auto;

@@ -67,3 +67,21 @@ I tried to update it and audit the 3 vulnearbilities, but that made it so now th
 
 I want to make a grid of entries for each entry given back from the database,
 but grids grow in size dynamically, so overflow auto doesnt work.
+https://stackoverflow.com/questions/22195065/how-to-send-a-json-object-using-html-form-data
+This works, but only if I put the max height in pixels.
+If I make it just in pixels though, it will look different on different devices,
+and wont resize ans window size changes.
+Worst case I will make a js script to run on resize, which changes the elements height based on the window height.
+Or maybe I can make a parent div that wont scale with the content inside it.
+That didnt work, and I also just realized that the width is just as much an issue as the height.
+I tried
+    document.getElementById("EntryContainer").style.maxWidth = `${window.innerWidth}px`;
+    document.getElementById("EntryContainer").style.maxHeight = `${window.innerHeight * 0.55}px`;
+    window.addEventListener("resize", () => {
+      document.getElementById("EntryContainer").style.maxWidth = `${window.innerWidth}px`;
+      document.getElementById("EntryContainer").style.maxHeight = `${window.innerHeight * 0.55}px`;
+      console.log(document.getElementById("EntryContainer").style);
+    })
+But since the width already behaves correctly, I dont need that code,
+and the height seems to scale at a different magnitude then simple multiplication would allow for.
+Besides, this page has other issues with scaling, and this level of overdesigning is hardly part of the task.
