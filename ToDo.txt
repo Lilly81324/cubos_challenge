@@ -2,6 +2,5 @@ Fix Readme
 Look into windows compatibility?
 Verify databases content every time before reading or writing to it
 Write down that frontend time is in Berling timezones and decimals are done with a dot
-Make buttons become unpressable while request hangs
 
 Bonus

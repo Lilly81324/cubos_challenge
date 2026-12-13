@@ -10,19 +10,19 @@
     <h2 class="CategoryHeadline" style="margin-right: 1%">Neuen Eintrag hochladen</h2>
     <h2 class="CategoryHeadline" style="margin-left: 1%">Bestehenden Eintrag löschen</h2>
     <form method="POST" id="postForm" action="" class="PostForm" style="margin-top: 1px; margin-right:1%">
-      <div class="CenteredText">Akkugröße: </div>       <input type="number" placeholder="1500" name="battery_size" step="any">  <b class="CenteredText">kWh</b>
-      <div class="CenteredText">Ladestand vorher: </div><input type="number" placeholder="20" name="charge_before" step="any"> <b class="CenteredText">%</b>
-      <div class="CenteredText">Ladestand nacher: </div><input type="number" placeholder="80" name="charge_after" step="any">  <b class="CenteredText">%</b>
-      <div class="CenteredText">Strompreis: </div>      <input type="number" placeholder="0.5" name="energy_cost"  step="0.01"> <b class="CenteredText">€/kWh</b>
-      <div class="CenteredText">Ladeleistung: </div>    <input type="number" placeholder="350" name="charging_speed" step="any"><b class="CenteredText">kWh</b>
+      <div class="CenteredText">Akkugröße: </div>       <input type="number" placeholder="1500" name="battery_size" step="any" required>  <b class="CenteredText">kWh</b>
+      <div class="CenteredText">Ladestand vorher: </div><input type="number" placeholder="20" name="charge_before" step="any" required> <b class="CenteredText">%</b>
+      <div class="CenteredText">Ladestand nacher: </div><input type="number" placeholder="80" name="charge_after" step="any" required>  <b class="CenteredText">%</b>
+      <div class="CenteredText">Strompreis: </div>      <input type="number" placeholder="0.5" name="energy_cost"  step="0.01" required> <b class="CenteredText">€/kWh</b>
+      <div class="CenteredText">Ladeleistung: </div>    <input type="number" placeholder="350" name="charging_speed" step="any" required><b class="CenteredText">kWh</b>
       <b></b>
-      <button type="submit" class="Button">Eintrag hochladen</button>
+      <button type="submit" class="Button" id="PostSubmitButtons">Eintrag hochladen</button>
       <button type="reset" class="Button">Leeren</button>
     </form>
     <div class="DeleteContainer" style="margin-top: 1px; margin-left: 1%">
       <form method="POST" id="deleteForm" action="" class="DeleteForm">
-        <div class="CenteredText">ID: </div>             <input type="number" placeholder="1" name="delete_id">
-        <button type="submit" class="Button">Eintrag löschen</button>      <button type="reset" class="Button">Leeren</button>
+        <div class="CenteredText">ID: </div>             <input type="number" placeholder="1" name="delete_id required">
+        <button type="submit" class="Button" id="DeleteSubmitButton">Eintrag löschen</button>      <button type="reset" class="Button">Leeren</button>
       </form>
       <div class="ResponseField" id="ResponseField">
         -
@@ -33,10 +33,10 @@
     <div class="EntryHeader">
       <h2 class="CategoryHeadline">Alle Einträge</h2>
       <div style="place-items: center;  display: flex; justify-content: center; align-items: center;">
-        <button id="getRequest" class="Button" style="margin:1%; width: 60%; height: 70%">Einträge neu Laden ↻</button>
+        <button id="GetEntriesButton" class="Button" style="margin:1%; width: 60%; height: 70%">Einträge neu laden ↻</button>
       </div>
       <div class="PostForm" style="grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; margin-bottom: 0">
-        <div id="LastEntryRefreshDate" class="CenteredText">Letzter Stand: </div>
+        <div style="margin-left: 5%" id="LastEntryRefreshDate" class="CenteredText">Letzter Stand: </div>
         <div id="LastEntryRefreshTimer" class="CenteredText">vor: 0 Sekunden</div>
       </div>
     </div>

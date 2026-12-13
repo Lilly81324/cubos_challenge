@@ -2,7 +2,7 @@ import { getEntries, lastRefresh } from './getEntries.js';
 import { postEntry } from './postEntry.js';
 import { deleteEntry } from './deleteEntry.js';
 
-document.getElementById("getRequest").onclick = () => {
+document.getElementById("GetEntriesButton").onclick = () => {
     getEntries()
 }
 

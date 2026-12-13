@@ -1,5 +1,7 @@
 import { handleResponseMessage } from './handleResponseMessage.js';
 
+const getButton = document.getElementById("GetEntriesButton");
+
 /**
  * Generates a text HTML Element and attaches it to given container
  * 
@@ -45,7 +47,9 @@ export let lastRefresh = 0;
  */
 export function getEntries() {
     let error = false;
-    console.log("Versuche lokale Einträge durch Anfrage an Datenserver zu aktualisieren...")
+    console.log("Versuche lokale Einträge durch Anfrage an Datenserver zu aktualisieren...");
+    getButton.disabled = true;
+    getButton.innerHTML = "Lädt...";
     fetch("http://localhost:3000/charging-sessions", {
         mode: 'cors',
         method: "get",
@@ -54,7 +58,11 @@ export function getEntries() {
         }
     })
     .then(
-        (response) => response.json()
+        (response) => {
+            getButton.disabled = false;
+            getButton.innerHTML = "Einträge neu laden ↻";
+            return (response.json());
+        }
     )
     .then((data) => {
         error = handleResponseMessage(data);
