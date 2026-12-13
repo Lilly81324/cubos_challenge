@@ -1,4 +1,5 @@
 import { getEntries } from './getEntries.js';
+import { handleResponseMessage } from './handleResponseMessage.js'
 
 export function postEntry(event, form) {
     event.preventDefault();
@@ -16,8 +17,10 @@ export function postEntry(event, form) {
         },
         body: JSON.stringify(wrapper_obj)
         })
-        .then((response) => {
-            console.log("Succesfully posted ", response.json(), " to server");
+        .then((response) => response.json()
+        )
+        .then((data) => {
+            handleResponseMessage(data);
             getEntries();
         });
 }

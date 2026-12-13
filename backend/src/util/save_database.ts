@@ -16,7 +16,7 @@ export function save_database(res: ServerResponse, entry_list: entry_list): bool
         fd = openSync('./content/database.json', 'w');
     }
     catch (e) {
-        error_opening_file(res, "Database file is missing or doesnt have write permissions");
+        error_opening_file(res, "Datenbank Datei fehlt oder ist nicht beschreibbar");
         return false;
     }
     writeFileSync(fd, JSON.stringify(entry_list, null, 4), 'utf8')

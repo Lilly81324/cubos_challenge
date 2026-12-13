@@ -1,14 +1,8 @@
 Fix Readme
-Choose in which language notes should be
+Choose in which language notes should be -> German
+Make all Messages in German
 Look into windows compatibility?
 Automation of server
-Writing example curl commands for the endpoint
 Verify databases content every time before reading or writing to it
-Make buttons on page become unclickable until Response comes back
-Make Headers for the 3 fields of the frontend
 Write down that frontend time is in Berling timezones and decimals are done with a dot
-Add Handling for failed Get Request
-Add handling for failed delete request
-Add handling for failed post request
 Make buttons become unpressable while request hangs
-Make frontend behaviour much safer

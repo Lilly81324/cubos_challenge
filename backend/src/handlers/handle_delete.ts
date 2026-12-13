@@ -29,11 +29,11 @@ function verify_id(url_id: string, setId: (number) => void) {
  * @param url_id Malformed id
  */
 function error_malformed_id(res: ServerResponse, url_id: string) {
-    console.log(`Client gave malformed id to delete: ${url_id}`);
+    console.log(`Kunde hat ungültige ID angegeben: ${url_id}`);
     res.writeHead(400, { 'Content-Type': 'application/json' });
     const error_obj: error_response = {
         code: 400,
-        message: `Bad Request: Given id to delete is malformed: [${url_id}]`
+        message: `Fehlerhafte Eingave: Gegebene ID is ungültig: [${url_id}]`
     }
     res.end(JSON.stringify(error_obj));
 }
@@ -45,11 +45,11 @@ function error_malformed_id(res: ServerResponse, url_id: string) {
  * @param id if of the entry thats missing
  */
 function error_missing_entry(res: ServerResponse, id: number) {
-    console.log(`Client tried to delete entry with non-registered id: ${id}`);
+    console.log(`Kunde hat versucht Eintrag mit nicht registierter ID ': ${id}' zu löschen`);
     res.writeHead(404, { 'Content-Type': 'application/json' });
     const error_obj: error_response = {
         code: 404,
-        message: `Missing Entry Error: The entry with the id ${id} could not be located`
+        message: `Fehlender Eintrag: Der Eintrag mit der ID ${id} konnte nicht gefunden werden`
     }
     res.end(JSON.stringify(error_obj));
 }

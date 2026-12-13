@@ -1,4 +1,5 @@
 import { getEntries } from './getEntries.js';
+import { handleResponseMessage } from './handleResponseMessage.js'
 
 export function deleteEntry(event, form) {
     event.preventDefault();
@@ -13,8 +14,7 @@ export function deleteEntry(event, form) {
             (response) => response.json()
         )
         .then((data) => {
-            document.getElementById("DeleteResponse").innerHTML = `${data.message} #${data.id}`;
-            console.log("Succesfully deleted entry", data.id, " to server");
+            handleResponseMessage(data);
             getEntries();
         });
 }

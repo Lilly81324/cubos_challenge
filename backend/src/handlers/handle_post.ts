@@ -21,20 +21,20 @@ function inputCheck(
     min: number, 
     max: number) {
     if (input == undefined) {
-        set_error(`${fieldName} is missing`);
+        set_error(`Eingabefeld ${fieldName} fehlt`);
         return false;
     }
     if (Number(input) != Number(input)) {
-        set_error(`${fieldName} is not a valid number`);
+        set_error(`Eingabefeld ${fieldName} ist keine gültige Zahl`);
         return false;
     }
     const num = Number(input);
     if (num < min) {
-        set_error(`${fieldName} is too small`);
+        set_error(`Eingabefeld ${fieldName} ist zu klein`);
         return false;
     }
     if (num > max) {
-        set_error(`${fieldName} is too large`);
+        set_error(`Eingabefeld ${fieldName} ist zu groß`);
         return false;
     }
     set_error("")
@@ -62,23 +62,23 @@ function parse_post_to_entry(data: string, set_error: (msg: string) => void): po
         obj = JSON.parse(data);
     }
     catch (e) {
-        set_error("Post is malformed JSON");
+        set_error("Die eingegebenen Werte sind nicht in JSON Format");
         return (undefined);
     }
     if (!obj || !obj.entry) {
-        set_error("Post is malformed or missing entry");
+        set_error("Die eingegebenen Werte sind falsch oder ungültig");
         return (undefined);
     }
     const e = obj.entry
-    if (!inputCheck(e.battery_size, "Battery Capacity", set_error, 0, Infinity))
+    if (!inputCheck(e.battery_size, "Akkugröße", set_error, 0, Infinity))
         return (undefined);
-    if (!inputCheck(e.charge_before, "Charge Before", set_error, 0, 100))
+    if (!inputCheck(e.charge_before, "Ladestand vorher", set_error, 0, 100))
         return (undefined);
-    if (!inputCheck(e.charge_after, "Charge After", set_error, 0, 100))
+    if (!inputCheck(e.charge_after, "Ladestand nacher", set_error, 0, 100))
         return (undefined);
-    if (!inputCheck(e.energy_cost, "Energy Price", set_error, 0, Infinity))
+    if (!inputCheck(e.energy_cost, "Strompreis", set_error, 0, Infinity))
         return (undefined);
-    if (!inputCheck(e.charging_speed, "Charging Speed", set_error, 0, Infinity))
+    if (!inputCheck(e.charging_speed, "Ladeleistung", set_error, 0, Infinity))
         return (undefined);
     post.battery_size = e.battery_size as number;
     post.charge_before = e.charge_before as number;
@@ -86,7 +86,7 @@ function parse_post_to_entry(data: string, set_error: (msg: string) => void): po
     post.energy_cost = e.energy_cost as number;
     post.charging_speed = e.charging_speed as number;
     if (post.charge_after < post.charge_before) {
-        set_error("Charge cannot decrease during charging process");
+        set_error("Ladung darf sich während des Ladens nicht verringern");
         return (undefined);
     }
     set_error("");
@@ -101,7 +101,7 @@ function error_invalid_data(res: ServerResponse, error_msg: string): void {
     res.writeHead(400, { 'Content-Type': 'application/json' });
     const error_obj: error_response = {
         code: 400,
-        message: `Bad Request: ${error_msg}`
+        message: `Fehlerhafte Eingabe: ${error_msg}`
     }
     res.end(JSON.stringify(error_obj));
 }
@@ -145,7 +145,7 @@ export function handle_post(req: IncomingMessage, res: ServerResponse): void {
             return ;
         
         // Send single entry response
-        console.log("Handled POST Request by adding new Entry with id: ", new_entry.id)
+        console.log("POST Request wurde behandelt und ein neuer Eintrag #", new_entry.id, "wurde hinzugefügt")
         const response_obj: get_response = {
             entry: new_entry
         }

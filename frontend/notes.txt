@@ -95,3 +95,7 @@ I am baffled why movement on 2 axis is so complicated, especially since top, rig
 Meh, the page can scale from 75% to 125% anything too big and stuff just breaks,
 anything too small, and you cant read text at all.
 I'd need like an adaptive font size to fix this.
+
+I should have planned out better in which language I was going to write which part.
+Now I wanted to have all the frontend in german, and now the backend has like half german, 
+half english languages

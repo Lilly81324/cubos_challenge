@@ -18,8 +18,8 @@ export function load_database(res: ServerResponse): undefined | entry_list {
         raw_data = readFileSync(fd).toString();
     }
     catch (e) {
-        console.log("Error: Failed to open database in reading mode");
-        error_opening_file(res, "Database file is missing or doesnt have read permissions");
+        console.log("Fehler: Datenbank Datei fehlt oder ist nicht lesbar");
+        error_opening_file(res, "Datenbank Datei fehlt oder ist nicht lesbar");
         return undefined;
     }
     closeSync(fd);
@@ -32,8 +32,8 @@ export function load_database(res: ServerResponse): undefined | entry_list {
             throw "error"
     }
     catch (e) {
-        console.log("Error: Failed parsing database");
-        error_opening_file(res, "Database parsing has failed");
+        console.log("Fehler: Parsen der Datenbank ist fehlgeschlagen");
+        error_opening_file(res, "Parsen der Datenbank ist fehlgeschlagen");
         return undefined;
     }
     return (entry_list);

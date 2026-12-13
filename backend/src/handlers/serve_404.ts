@@ -4,5 +4,5 @@ import { IncomingMessage, ServerResponse } from 'http';
  */
 export function serve_404(req: IncomingMessage, res: ServerResponse): void {
     res.writeHead(404);
-    res.end("Nothing to serve on this endpoint");
+    res.end("Fehler 404: Nichts ist auf diesem Endpunkt gehostet");
 }
