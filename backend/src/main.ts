@@ -13,6 +13,10 @@ export function newIdGenerator(): number {
     return (highestId)
 }
 
+/**
+ * Hosts Server on Port 3000
+ * Go to http://localhost:3000 in your browser to see the webpage
+ */
 server.listen((port), () => {
     console.log("Der Server ist gestartet");
 })

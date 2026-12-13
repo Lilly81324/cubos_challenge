@@ -1,5 +1,4 @@
-import { serve_page } from './serve_page';
-import { serve_404 } from './serve_404';
+import { serve_page } from '../util/serve_page';
 import { handle_post } from './handle_post';
 import { handle_get } from './handle_get';
 import { handle_delete } from './handle_delete';

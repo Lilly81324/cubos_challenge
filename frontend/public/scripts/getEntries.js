@@ -45,6 +45,7 @@ export let lastRefresh = 0;
  */
 export function getEntries() {
     let error = false;
+    console.log("Versuche lokale Einträge durch Anfrage an Datenserver zu aktualisieren...")
     fetch("http://localhost:3000/charging-sessions", {
         mode: 'cors',
         method: "get",

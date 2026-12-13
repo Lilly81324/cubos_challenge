@@ -8,7 +8,7 @@ export function postEntry(event, form) {
     const wrapper_obj = {
         entry: obj
     };
-    console.log("Attempting to post ", wrapper_obj, " to server");
+    console.log("Versuche ", wrapper_obj, " auf Server hochzuladen...");
     fetch("http://localhost:3000/charging-sessions", {
         mode: 'cors',
         method: "post",

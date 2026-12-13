@@ -1,5 +1,6 @@
 /**
  * Writes out a message in the console and website based on the response code
+ * @returns true if Response is NOT positive feedback
  */
 export function handleResponseMessage(response) {
     let message = "";

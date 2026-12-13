@@ -1,8 +1,7 @@
 Fix Readme
-Choose in which language notes should be -> German
-Make all Messages in German
 Look into windows compatibility?
-Automation of server
 Verify databases content every time before reading or writing to it
 Write down that frontend time is in Berling timezones and decimals are done with a dot
 Make buttons become unpressable while request hangs
+
+Bonus

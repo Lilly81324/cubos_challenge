@@ -5,7 +5,7 @@ export function deleteEntry(event, form) {
     event.preventDefault();
     var formData = new FormData(form);
     const obj = Object.fromEntries(formData);
-    console.log("Attempting to delete entry #", obj.delete_id, " to server");
+    console.log("Schicke Anfrage Eintrag #", obj.delete_id, " zu löschen...");
     fetch(`http://localhost:3000/charging-sessions/:${obj.delete_id}`, {
         mode: 'cors',
         method: "delete",
