@@ -81,7 +81,7 @@ Retrieved 2026-12-11, License - CC BY-SA 2.5
     width: 100%;
 }
 
-.EntryHeader {
+.EntryContainerHeader {
     gap: 1em;
     display: grid;
     grid-template-columns: 2fr 1fr 2fr;
@@ -96,6 +96,17 @@ Retrieved 2026-12-11, License - CC BY-SA 2.5
     max-height: 400px;
 }
 
+.EntryHeader
+{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.EntryDeleteButton {
+    border-radius: 100px;
+    
+}
+
 .Entry
 {
     padding: 2%;
@@ -108,7 +119,7 @@ Retrieved 2026-12-11, License - CC BY-SA 2.5
 
 .EntryId {
     text-align: right;
-    margin: 0;
+    margin-right: 1%;
     margin-bottom: 10px
 }
 
