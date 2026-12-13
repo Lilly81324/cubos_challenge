@@ -1,3 +1,4 @@
+import { sendDeleteRequest } from './deleteEntry.js';
 
 /**
  * Generates a text HTML Element and attaches it to given container
@@ -14,9 +15,27 @@ function generateTextElement(type, content, container) {
     return holder;
 }
 
+/**
+ * Creates button for deleting specific entry and returns it
+ */
 function generateEntryDeleteButton(entry_id, entry) {
     const deleteEntryButton = document.createElement("button");
     deleteEntryButton.classList.add("EntryDeleteButton");
+
+    const svg = document.createElement("img");
+    svg.style="height: 30px; width: 30px;"
+    svg.src = "./svgbin_closed.svg";
+    svg.alt = "X";
+    deleteEntryButton.onmouseover = () => {
+        svg.src = "./svgbin_open.svg";
+    };
+    deleteEntryButton.onmouseout = () => {
+        svg.src = "./svgbin_closed.svg";
+    };
+    deleteEntryButton.onclick = () => {
+        sendDeleteRequest(entry.id);
+    }
+    deleteEntryButton.appendChild(svg);
 
     return (deleteEntryButton);
 }
@@ -40,14 +59,14 @@ export function createEntryElement(entry_id, entry) {
     
     header.appendChild(generateEntryDeleteButton(entry_id, entry));
 
-    const headerText = generateTextElement("h2", `#${entry.id}`, container);
+    const headerText = generateTextElement("h3", `#${entry.id}`, container);
     headerText.classList.add("EntryId");
     header.appendChild(headerText);
 
     const date_string = `${(new Date(entry.date * 1000)).toLocaleString('de-DE', {
         timezone: 'Europe/Berlin'
     })}`
-    generateTextElement("h3", `Datum: ${date_string}`, container).classList.add("EntryText");
+    generateTextElement("h4", `Datum: ${date_string}`, container).classList.add("EntryText");
     generateTextElement("p", `Geladen: ${entry.total_charge} kWh`, container).classList.add("EntryText");
     generateTextElement("p", `Kosten: ${entry.cost} €`, container).classList.add("EntryText");
     generateTextElement("p", `Ladedauer: ${entry.charge_time} Stunden`, container).classList.add("EntryText");

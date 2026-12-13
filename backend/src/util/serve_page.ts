@@ -35,6 +35,8 @@ export function serve_page(req: IncomingMessage, res: ServerResponse): void {
         content_type = "text/css";
     else if (path.endsWith(".js"))
         content_type = "text/javascript";
+    else if (path.endsWith(".svg"))
+        content_type = "image/svg+xml";
     content_type += "; charset=UTF-8"
     console.log("Frontend schickt zurück: [", path, "] als [", content_type, "]")
     res.writeHead(status, {'Content-Type': content_type, });

@@ -14,7 +14,6 @@ document.getElementById("deleteForm").addEventListener("submit", function (event
     deleteEntry(event, this);
 })
 
-
 getEntries()
 const entryTimer=setInterval(() => {
     const date_diff = Math.round((Date.now() - lastRefresh) / 1000);

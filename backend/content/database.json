@@ -188,48 +188,6 @@
             "charge_time": 0.7,
             "total_charge": 70,
             "cost": 35
-        },
-        {
-            "id": 34,
-            "date": 1797189605.285,
-            "charge_time": 0.7,
-            "total_charge": 70,
-            "cost": 35
-        },
-        {
-            "id": 35,
-            "date": 1797189605.773,
-            "charge_time": 0.7,
-            "total_charge": 70,
-            "cost": 35
-        },
-        {
-            "id": 36,
-            "date": 1797189606.405,
-            "charge_time": 0.7,
-            "total_charge": 70,
-            "cost": 35
-        },
-        {
-            "id": 45,
-            "date": 1797190397.534,
-            "charge_time": 0,
-            "total_charge": 0,
-            "cost": 0
-        },
-        {
-            "id": 46,
-            "date": 1797190420.779,
-            "charge_time": 0,
-            "total_charge": 0,
-            "cost": 0
-        },
-        {
-            "id": 51,
-            "date": 1797190699.47,
-            "charge_time": 0,
-            "total_charge": 0,
-            "cost": 0
         }
     ]
 }
