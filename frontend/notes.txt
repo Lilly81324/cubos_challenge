@@ -88,3 +88,10 @@ Besides, this page has other issues with scaling, and this level of overdesignin
 
 I just learnt that I can selecte an element in the Elements Section of the Inspector,
 and then print it out by using $0 as a var in the console :D
+
+For some reason it is REALLY difficult to make html text centered in height AND on the right.
+I am baffled why movement on 2 axis is so complicated, especially since top, right, left etc. exist.
+
+Meh, the page can scale from 75% to 125% anything too big and stuff just breaks,
+anything too small, and you cant read text at all.
+I'd need like an adaptive font size to fix this.

@@ -4,40 +4,48 @@
   <link rel="stylesheet" type="text/css" href="styles.css">
 </head>
 <body id="body">
-  <h1>My First Heading</h1>
-  <p>My first paragraph.</p>
+  <h1 class="Header">Lillys Cubos Application Project
+  </h1>
   <div class="EditContainer">
-    <div class="PostContainer">
-      <form method="POST" id="postForm" action="" class="PostForm">
-        Akkugröße:<input type="number" name="battery_size" step="any"><b>kWh</b>
-        Ladestand vorher: <input type="number" name="charge_before" step="any"><b>%</b>
-        Ladestand nacher: <input type="number" name="charge_after" step="any"><b>%</b>
-        Strompreis: <input type="number" name="energy_cost"  step="0.01"><b>€/kWh</b>
-        Ladeleistung: <input type="number" name="charging_speed" step="any"><b>kWh</b>
-        <b></b>
-        <button type="submit">Add Entry</button>
-        <button type="reset">Clear</button>
-      </form>
-    </div>
-    <div class="DeleteContainer">
+    <h2 class="CategoryHeadline" style="margin-right: 1%">Neuen Eintrag hochladen</h2>
+    <h2 class="CategoryHeadline" style="margin-left: 1%">Bestehenden Eintrag löschen</h2>
+    <form method="POST" id="postForm" action="" class="PostForm" style="margin-top: 1px; margin-right:1%">
+      <div class="CenteredText">Akkugröße: </div>       <input type="number" placeholder="1500" name="battery_size" step="any">  <b class="CenteredText">kWh</b>
+      <div class="CenteredText">Ladestand vorher: </div><input type="number" placeholder="20" name="charge_before" step="any"> <b class="CenteredText">%</b>
+      <div class="CenteredText">Ladestand nacher: </div><input type="number" placeholder="80" name="charge_after" step="any">  <b class="CenteredText">%</b>
+      <div class="CenteredText">Strompreis: </div>      <input type="number" placeholder="0.5" name="energy_cost"  step="0.01"> <b class="CenteredText">€/kWh</b>
+      <div class="CenteredText">Ladeleistung: </div>    <input type="number" placeholder="350" name="charging_speed" step="any"><b class="CenteredText">kWh</b>
+      <b></b>
+      <button type="submit" class="Button">Eintrag hochladen</button>
+      <button type="reset" class="Button">Leeren</button>
+    </form>
+    <div class="DeleteContainer" style="margin-top: 1px; margin-left: 1%">
       <form method="POST" id="deleteForm" action="" class="DeleteForm">
-        ID: <input type="number" name="delete_id"><b>kWh</b>
-        <b></b>
-        <button type="submit">Delete Entry</button>
-        <button type="reset">Clear</button>
+        <div class="CenteredText">ID: </div>             <input type="number" placeholder="1" name="delete_id">
+        <button type="submit" class="Button">Eintrag löschen</button>      <button type="reset" class="Button">Leeren</button>
       </form>
       <div class="DeleteResponse" id="DeleteResponse">
         No response yet
       </div>
     </div>
   </div>
-  <br>
-  <button id="getRequest">Get Entries</button>
-  <div class="EntryContainer" id="EntryContainer">
-    <b>
-      No Entries requested yet.
-      The Server is probably down. 
-    </b>
+  <div class="EntryContainer">
+    <div class="EntryHeader">
+      <h2 class="CategoryHeadline">Alle Einträge</h2>
+      <div style="place-items: center;  display: flex; justify-content: center; align-items: center;">
+        <button id="getRequest" class="Button" style="margin:1%; width: 60%; height: 70%">Einträge neu Laden ↻</button>
+      </div>
+      <div class="PostForm" style="grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; margin-bottom: 0">
+        <div id="LastEntryRefreshDate" class="CenteredText">Letzter Stand: </div>
+        <div id="LastEntryRefreshTimer" class="CenteredText">Letzter Stand: </div>
+      </div>
+    </div>
+    <div class="EntryList" id="EntryList">
+      <b>
+        No Entries requested yet.
+        The Server is probably down.
+      </b>
+    </div>
   </div>
 
   <script src="./scripts/getEntries.js" type="module"></script>

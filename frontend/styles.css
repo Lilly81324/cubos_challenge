@@ -4,25 +4,47 @@ Posted by David
 Retrieved 2026-12-11, License - CC BY-SA 2.5
 */
 
+.Header {
+    background-color: rgb(113 174 212);
+    border-radius: 45px 45px 0px 0px;
+    border: 1%;
+    margin: 0px;
+    height: 10%;
+    text-align: center;
+    font-size: 200%;
+}
+
+.CategoryHeadline {
+    display: flex; 
+    align-items: center;
+    background-color: lightskyblue;
+    border-radius: 30px;
+    padding: 1%;
+    margin: 2%;
+    margin-bottom: 0px;
+}
+
+.CenteredText {
+    display: flex;
+    align-items: center;
+}
+
 .EditContainer {
-    background-color: blue;
-    border-radius: 15px;
+    background-color:rgb( 113 174 212);
+    border-radius: 0px 0px 30px 30px;
     position: relative;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr;    
-    width: 100%;
-    height: 30%;
+    grid-template-rows: 1fr 6fr;
 }
 
 .PostForm {
     background-color: lightskyblue;
-    border-radius: 15px;
+    border-radius: 30px;
     position: relative;
-    padding: 2%;
+    padding: 1%;
     margin: 2%;
     gap: 1em;
-    margin-right: 1%;
     display: grid;
     grid-template-columns: 5fr 2fr 1fr;
     grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr;
@@ -30,7 +52,7 @@ Retrieved 2026-12-11, License - CC BY-SA 2.5
 
 .DeleteContainer {
     background-color: lightskyblue ;
-    border-radius: 15px;
+    border-radius: 30px;
     position: relative;
     margin: 2%;
     padding: 2%;
@@ -43,50 +65,57 @@ Retrieved 2026-12-11, License - CC BY-SA 2.5
     position: relative;
     gap: 1em;
     display: grid;
-    grid-template-columns: 5fr 2fr 1fr;
+    grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr 1fr;
 }
 
 .DeleteResponse {
 }
 
-.NumberInputContainer {
-    background-color: lightskyblue;
-    position: relative;
-    padding: 1%;
-    margin: 2%;
-}
-
 .EntryContainer
 {
     position:relative;
-    border-radius: 15px;
-    background-color: blue;
+    border-radius: 30px;
+    background-color:rgb( 113 174 212);;
     height: 25%;
     width: 100%;
+}
+
+.EntryHeader {
+    gap: 1em;
+    display: grid;
+    grid-template-columns: 2fr 1fr 2fr;
+    margin-bottom: 0.5%;
+}
+
+.EntryList {
     overflow: auto;
     gap: 1em;
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
-    max-height: 500px;
+    max-height: 400px;
 }
 
 .Entry
 {
     padding: 2%;
     margin: 4%;
-    border-radius: 15px;
+    border-radius: 30px;
     position: relative;
     background-color: lightskyblue;
     overflow:auto;
 }
 
-.EntryId{
+.EntryId {
     text-align: right;
     margin: 0;
     margin-bottom: 10px
 }
 
-.EntryText{
+.EntryText {
     margin: 6px;
+}
+
+.Button {
+    border-radius: 5px;
 }
