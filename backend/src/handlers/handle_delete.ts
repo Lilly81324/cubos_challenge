@@ -29,7 +29,7 @@ function verify_id(url_id: string, setId: (number) => void) {
  * @param url_id Malformed id
  */
 function error_malformed_id(res: ServerResponse, url_id: string) {
-    console.log(`Kunde hat ungültige ID angegeben: ${url_id}`);
+    console.log(`Nutzer hat ungültige ID angegeben: ${url_id}`);
     res.writeHead(400, { 'Content-Type': 'application/json' });
     const error_obj: error_response = {
         code: 400,
@@ -45,7 +45,7 @@ function error_malformed_id(res: ServerResponse, url_id: string) {
  * @param id if of the entry thats missing
  */
 function error_missing_entry(res: ServerResponse, id: number) {
-    console.log(`Kunde hat versucht Eintrag mit nicht registierter ID ': ${id}' zu löschen`);
+    console.log(`Nutzer hat versucht Eintrag mit nicht registierter ID ': ${id}' zu löschen`);
     res.writeHead(404, { 'Content-Type': 'application/json' });
     const error_obj: error_response = {
         code: 404,
@@ -84,10 +84,10 @@ export function handle_delete(req: IncomingMessage, res: ServerResponse, url_id:
         entry_list.entries.splice(index, 1);
         if (!save_database(res, entry_list))
             return ;
-        console.log(`Handled DELETE Request by deleting entry with id ${id}`);
+        console.log(`DELETE Request durch Löschen von Eintrag #${id} erfüllt`);
         res.writeHead(200, { 'Content-Type': 'application/json' });
         const response_obj: delete_response = {
-            message: "Succesfully deleted entry",
+            message: "Eintrag erfolgreich gelöscht",
             id: id
         }
         res.end(JSON.stringify(response_obj));

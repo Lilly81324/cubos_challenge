@@ -12,5 +12,5 @@ export function handle_get(req: IncomingMessage, res: ServerResponse): void {
     
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify(response_obj));
-    console.log("Handled GET Request by sending copy of database");
+    console.log("GET Request wurde durch Senden der Datenbank erfüllt");
 }

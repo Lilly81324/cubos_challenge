@@ -11,7 +11,7 @@ export function get_highest_id(): number {
     let fd = 0;
     let raw_data = ""
     try {
-        fd = openSync('./content/database.json', 'r');
+        fd = openSync('./backend/content/database.json', 'r');
         raw_data = readFileSync(fd).toString();
     }
     catch (e) {

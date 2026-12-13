@@ -1,41 +1,28 @@
-import { serve_homepage } from './serve_homepage';
+import { serve_page } from './serve_page';
 import { serve_404 } from './serve_404';
 import { handle_post } from './handle_post';
 import { handle_get } from './handle_get';
 import { handle_delete } from './handle_delete';
-import { handle_invalid_method } from './handle_invalid_method';
+import { handle_invalid_request } from './handle_invalid_request';
 import { IncomingMessage, ServerResponse } from "http";
 
-function verify_url(url: string | undefined, method: string | undefined, setUrlId: (string) => void) {
+/**
+ * Used to get the id for Delete Requests
+ * 
+ * @returns the id as string, or empty string, if not valid Delete Request
+ */
+function get_url_id(url: string | undefined, method: string | undefined): string {
     if (!url || !method)
-        return false
-    const url_list: Array<string> = url?.split('/', 4);
-    if (url_list.length < 1)
-        return false;
-    if (url_list[0] != "")
-        return false;
-    if (url_list.length > 3)
-        return false;
-    // 2 or 3 urls
-    if (url_list[1] != "charging-sessions")
-        return false;
-    // 2 or 3 urls to charging-sessions
-    if (url_list.length == 2 && (method == "POST" || method == "GET")) {
-        return (true)
-    }
-    if (method == "DELETE") {
-        if (url_list.length == 3)
-            setUrlId(url_list[2]);
-        else
-            setUrlId("");
-        return true
-    }
-    return false
+        return ""
+    const url_list: Array<string> = url.split('/', 4);
+    if (method == "DELETE" && url_list.length == 3)
+        return (url_list[2]);
+    return "";
 }
 
 // Creating server with endpoints at / and /charging-sessions
 export const handler = async (req: IncomingMessage, res: ServerResponse) => {
-    console.log("Received ", req.method, " Request to ", req.url)
+    console.log("Anfrage erhalten: ", req.method, " Request auf ", req.url)
 
     // For CORS Compliance
     res.appendHeader("Access-Control-Allow-Origin", "*")
@@ -47,31 +34,35 @@ export const handler = async (req: IncomingMessage, res: ServerResponse) => {
         console.log("Created Options response");
         return
     }
-    if (req.method == "GET" && req.url == "/") {
-        serve_homepage(req, res);
+    if ((req.method == "GET" || req.method == "HEAD")
+        && req.url 
+        && !(req.url.startsWith("/charging-sessions"))) {
+        serve_page(req, res);
         return ;
     }
     // Catch Unhandled urls
-    let url_id = ""
-    if (!verify_url(req.url, req.method, (newUrl: string) => {url_id = newUrl})) {
-        console.log("Requests url is not registered to any functionality, serving 404 Page");
-        serve_404(req, res);
-        return ;
-    }
-    if (req.method == 'POST') {
+    const url_id = get_url_id(req.url, req.method);
+    const url_is_endpoint = (req?.url == "/charging-sessions" || req?.url == "/charging-sessions/")
+    const url_starts_as_endpoint = req.url?.startsWith("/charging-sessions");
+    if (req.method == 'POST' && url_is_endpoint) {
         handle_post(req, res);
         return ;
     }
-    else if (req.method == 'GET') {
+    else if (req.method == 'GET' && url_is_endpoint) {
         handle_get(req, res)
         return ;
     }
-    else if (req.method == 'DELETE') {
+    else if (req.method == 'DELETE' && req.url && url_starts_as_endpoint) {
+        // if charging-sessions/
+        let url_id = ""
+        let delete_length = ("/charging.sessions").length + 1;
+        if (req.url != "/charging-sessions")
+            url_id = req.url.substring(req.url.indexOf("/charging-sessions/") + delete_length);
         handle_delete(req, res, url_id)
         return ;
     }
     else {
-        handle_invalid_method(req, res);
+        handle_invalid_request(req, res);
         return ;
     }
 }

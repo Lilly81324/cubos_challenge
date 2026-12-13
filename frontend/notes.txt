@@ -99,3 +99,17 @@ I'd need like an adaptive font size to fix this.
 I should have planned out better in which language I was going to write which part.
 Now I wanted to have all the frontend in german, and now the backend has like half german, 
 half english languages
+
+Ich überlege, ob es nicht sinnvoller wäre, das frontend auch mit node über den gleichen Prozess zu hosten.
+In der Fragestellung scheint es für mich so, als sollte man das ganze über zwei verschiedene Prozesse machen,
+aber basiert auf Carstens "Es geht auch ohne einen zweiten Dienst. Überleg mal, was dein Backend sowieso schon kann.",
+wirkt das so als möchte er mich darauf hinweisen, dass mein Server ja bereits Dateien hosten kann.
+Ich weiß nur nicht, wie ich einen einzelnen Service aufsetzen soll, aber trotzdem nur die 3 Ordner in root lasse.
+Der dist und node_modules server werden ja generiert, also muss ich diese nicht hochladen.
+Und die gitignore kann man ja auch umgehen, indemm man sehr selektiv im adden ist.
+Aber sowas wie die tsconfig oder package.json MÜSSEN ja in dem Root Ordner sein.
+Es sei denn, ich könnte irgendwie sagen, dass die root vom Projekt einen Order darüber ist,
+sodass ich frontend auch als Endpoint nutzen kann.
+
+Ich habe Probleme damit, dass alle Endpoints als /charging-sessions beginnen,
+und NUR Delete will dann noch einen variablen pfad mit der id als nächstes.

@@ -85,11 +85,11 @@
             "cost": -15.75
         },
         {
-            "id": 17,
-            "date": 1797133104.825,
-            "charge_time": -0.3,
-            "total_charge": -75,
-            "cost": -15.75
+            "id": 18,
+            "date": 1797176604.388,
+            "charge_time": 4,
+            "total_charge": 1200,
+            "cost": 480
         }
     ]
 }

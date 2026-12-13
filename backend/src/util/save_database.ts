@@ -13,7 +13,7 @@ import { error_opening_file } from './error_opening_file'
 export function save_database(res: ServerResponse, entry_list: entry_list): boolean {
     let fd: number = 0;
     try {
-        fd = openSync('./content/database.json', 'w');
+        fd = openSync('./backend/content/database.json', 'w');
     }
     catch (e) {
         error_opening_file(res, "Datenbank Datei fehlt oder ist nicht beschreibbar");

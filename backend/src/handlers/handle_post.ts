@@ -97,7 +97,7 @@ function parse_post_to_entry(data: string, set_error: (msg: string) => void): po
  * Sends 400 Response to Client with the given error message string
  */
 function error_invalid_data(res: ServerResponse, error_msg: string): void {
-    console.log(`Invalid Post received: ${error_msg}`);
+    console.log(`Ungültiger Eintrag erhalten: ${error_msg}`);
     res.writeHead(400, { 'Content-Type': 'application/json' });
     const error_obj: error_response = {
         code: 400,
@@ -145,7 +145,7 @@ export function handle_post(req: IncomingMessage, res: ServerResponse): void {
             return ;
         
         // Send single entry response
-        console.log("POST Request wurde behandelt und ein neuer Eintrag #", new_entry.id, "wurde hinzugefügt")
+        console.log("POST Request wurde druch hinzufügen von neuem Eintrag #", new_entry.id, " erfüllt")
         const response_obj: get_response = {
             entry: new_entry
         }
