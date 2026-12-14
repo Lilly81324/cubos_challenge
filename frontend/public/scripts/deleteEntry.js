@@ -45,5 +45,5 @@ export function deleteEntry(event, form) {
     event.preventDefault();
     var formData = new FormData(form);
     const obj = Object.fromEntries(formData);
-    sendDeleteRequest(obj.entry_id);
+    sendDeleteRequest(obj.delete_id);
 }
