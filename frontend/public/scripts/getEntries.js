@@ -55,6 +55,11 @@ export function getEntries() {
             entry_list.appendChild(holder);
             return ;
         }
+        if (data.entries.length == 0) {
+            const holder = document.createElement("h2");
+            holder.appendChild(document.createTextNode("Keine Einträge in Datenbank"));
+            entry_list.appendChild(holder);
+        }
         for (const entry of data.entries) {
             doc_id++;
             entry_list.appendChild(createEntryElement(doc_id, entry));

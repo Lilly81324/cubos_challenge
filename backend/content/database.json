@@ -1,6 +1,13 @@
 {
     "entries": [
         {
+            "id": 0,
+            "date": 1796950000.72,
+            "charge_time": 1,
+            "total_charge": 200,
+            "cost": 99999
+        },
+        {
             "id": 1,
             "date": 1796951018.72,
             "charge_time": 10,
@@ -8,8 +15,15 @@
             "cost": 15000
         },
         {
+            "id": 2,
+            "date": 1796951030.22,
+            "charge_time": 8,
+            "total_charge": 2000,
+            "cost": 1500
+        },
+        {
             "id": 3,
-            "date": 1796951018.72,
+            "date": 1796951054.54,
             "charge_time": 11,
             "total_charge": 1100,
             "cost": 17000
@@ -43,151 +57,11 @@
             "cost": 3600
         },
         {
-            "id": 10,
+            "id": 8,
             "date": 1797104973.819,
             "charge_time": 800000000,
             "total_charge": 80000000000,
             "cost": 115360000000000
-        },
-        {
-            "id": 11,
-            "date": 1797111383.655,
-            "charge_time": 5.8582733433880545,
-            "total_charge": 60.59446450000001,
-            "cost": 316.9090493350001
-        },
-        {
-            "id": 12,
-            "date": 1797124856.335,
-            "charge_time": 2.5714285714285716,
-            "total_charge": 900,
-            "cost": 450
-        },
-        {
-            "id": 13,
-            "date": 1797124856.757,
-            "charge_time": 2.5714285714285716,
-            "total_charge": 900,
-            "cost": 450
-        },
-        {
-            "id": 15,
-            "date": 1797133096.295,
-            "charge_time": -0.3,
-            "total_charge": -75,
-            "cost": -15.75
-        },
-        {
-            "id": 16,
-            "date": 1797133097.48,
-            "charge_time": -0.3,
-            "total_charge": -75,
-            "cost": -15.75
-        },
-        {
-            "id": 18,
-            "date": 1797176604.388,
-            "charge_time": 4,
-            "total_charge": 1200,
-            "cost": 480
-        },
-        {
-            "id": 20,
-            "date": 1797180999.938,
-            "charge_time": 0.4,
-            "total_charge": 80,
-            "cost": 320
-        },
-        {
-            "id": 21,
-            "date": 1797181001.884,
-            "charge_time": 0.4,
-            "total_charge": 80,
-            "cost": 320
-        },
-        {
-            "id": 22,
-            "date": 1797181002.568,
-            "charge_time": 0.4,
-            "total_charge": 80,
-            "cost": 320
-        },
-        {
-            "id": 23,
-            "date": 1797181014.672,
-            "charge_time": 0.4,
-            "total_charge": 80,
-            "cost": 320
-        },
-        {
-            "id": 24,
-            "date": 1797181016.212,
-            "charge_time": 0.4,
-            "total_charge": 80,
-            "cost": 320
-        },
-        {
-            "id": 25,
-            "date": 1797181017.591,
-            "charge_time": 0.4,
-            "total_charge": 80,
-            "cost": 320
-        },
-        {
-            "id": 26,
-            "date": 1797186763.126,
-            "charge_time": 0.4,
-            "total_charge": 80,
-            "cost": 320
-        },
-        {
-            "id": 27,
-            "date": 1797186764.827,
-            "charge_time": 0.4,
-            "total_charge": 80,
-            "cost": 320
-        },
-        {
-            "id": 28,
-            "date": 1797186765.047,
-            "charge_time": 0.4,
-            "total_charge": 80,
-            "cost": 320
-        },
-        {
-            "id": 29,
-            "date": 1797189335.817,
-            "charge_time": 0.3,
-            "total_charge": 60,
-            "cost": 30
-        },
-        {
-            "id": 30,
-            "date": 1797189569.719,
-            "charge_time": 0.4,
-            "total_charge": 40,
-            "cost": 4
-        },
-        {
-            "id": 31,
-            "date": 1797189594.875,
-            "charge_time": 0.7,
-            "total_charge": 70,
-            "cost": 35
-        },
-        {
-            "id": 32,
-            "date": 1797189603.9,
-            "charge_time": 0.7,
-            "total_charge": 70,
-            "cost": 35
-        },
-        {
-            "id": 33,
-            "date": 1797189604.705,
-            "charge_time": 0.7,
-            "total_charge": 70,
-            "cost": 35
         }
     ]
 }

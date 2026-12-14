@@ -2,6 +2,7 @@
 Ein kleiner HTTP-Server, der Ladevorgänge eines E-Autos verwaltet.
 
 # Wie starte ich das Projekt
+> Gleich zu Teil 2, muss nur einmal gemacht werden
 1. In diesem Order, kompiliere das Projekt mit:
 ```bash
 npm run build
@@ -94,7 +95,7 @@ Zum Beispiel wurde noch nicht der Inhalt der Datenbank überprüft und der Serve
 # Wie habe ich meine Zeit verbracht
 | Zeit (in h) | Topic                                         |
 |-------------|-----------------------------------------------|
-| 3           | Planung (Front- & Backend)                    |
+| 2           | Planung Backend                               |
 | 3           | Minimaler Node Server                         |
 | 2           | Server zu Typescript porten                   |
 | 4           | POST Methode                                  |
@@ -145,7 +146,7 @@ Also habe ich das frontend per ```http-server``` gehostet.<br>
 Dies hat jedoch auch einen CORS Fehler aufgeworfen, weshalb ich mich dann noch mehr über CORS informiert habe.<br>
 Schlussendlich habe ich herausgefunden, dass ich die OPTIONS Requests zum Server mit 200 OK beantworten muss,
 um das Frontend zu informieren, dass CORS überhaupt möglich ist.<br>
-Außerdem muss ich die 3 (eigentlich nur 2, weil wir nur bereits erlaubt Http Methoden benutzen) Header von diesem [POST](https://stackoverflow.com/questions/48362093/cors-request-blocked-in-locally-opened-html-file) im Server zu jeder Antwort hinzufügen.<br>
+Außerdem muss ich die 3 (eigentlich nur 2, weil wir nur bereits erlaubt Http Methoden benutzen) Header von diesem [POST](https://stackoverflow.com/questions/53298478/has-been-blocked-by-cors-policy-response-to-preflight-request-doesn-t-pass-acce/53304135#53304135) im Server zu jeder Antwort hinzufügen.<br>
 Am Ende ergibt das alles Sinn. Frontend und Backend sind in unterschiedlichen "Origins",
 weshalb das Frontend testet ob Kommunikation möglich ist, was der Server bejaht und dann das Frontend per Header informiert, dass CORS und gewisse Header erlaubt sind.<br>
 Da ich aber jetzt Frontend und Backend vom gleichen Service hoste, wäre es keine "Cross-Origin" Request mehr,
