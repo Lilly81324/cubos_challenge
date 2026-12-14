@@ -15,7 +15,7 @@ export function handleResponseMessage(response) {
         if (response.id != undefined)
             message = `Eintrag #${response.id} wurde gelöscht.`;
         else if (response.entry != undefined)
-            message = `Eintrag #${response.entry.id} erfolgreich hochgeladen.`
+            message = `Eintrag \n${JSON.stringify(response.entry, null, 2)} erfolgreich hochgeladen.`
         else
             return false;
     }
