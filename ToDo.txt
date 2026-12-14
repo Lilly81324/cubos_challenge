@@ -1,4 +1,3 @@
 Fix Readme
-Verify databases content every time before reading it
 
 Bonus

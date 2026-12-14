@@ -23,7 +23,7 @@ function get_url_id(url: string | undefined, method: string | undefined): string
 export const handler = async (req: IncomingMessage, res: ServerResponse) => {
     console.log("Anfrage erhalten: ", req.method, " Request auf ", req.url)
 
-    // For CORS Compliance
+    // For CORS Compliance [No longer needed]
     res.appendHeader("Access-Control-Allow-Origin", "*")
     res.appendHeader("Access-Control-Allow-Methods", "DELETE, POST, GET, OPTIONS")
     res.appendHeader("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With")

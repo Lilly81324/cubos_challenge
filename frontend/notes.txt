@@ -21,6 +21,7 @@ Yeah okay its what i though, apparently using "no-cors" to bypass cors locks me 
 as written here: https://stackoverflow.com/questions/78177191/javascript-fetch-unable-to-set-content-type-header-to-application-json
 And replacing "no-cors" with "cors" just leads back to a CORS error.
 I wonder if I can say on the server that CORS is allowed or something like that.
+- CORS issue
 
 Usually I would solve this issue by hosting the page and backend from the same application,
 but since we arent supposed to use any Framework for hosting, I assume that this isnt intended.
@@ -64,6 +65,8 @@ Yeppers, display: grid solves basically all formatting issues.
 For some reason, my laptop cannot boot the backend because something is wrong with the tsc version.
 It is also running a really old version of npm for some reason.
 I tried to update it and audit the 3 vulnearbilities, but that made it so now there are 30.
+- Laptop problems
+
 
 I want to make a grid of entries for each entry given back from the database,
 but grids grow in size dynamically, so overflow auto doesnt work.
@@ -85,20 +88,25 @@ I tried
 But since the width already behaves correctly, I dont need that code,
 and the height seems to scale at a different magnitude then simple multiplication would allow for.
 Besides, this page has other issues with scaling, and this level of overdesigning is hardly part of the task.
+- Display Grid not fixed size
 
 I just learnt that I can selecte an element in the Elements Section of the Inspector,
 and then print it out by using $0 as a var in the console :D
+- $0 trick
 
 For some reason it is REALLY difficult to make html text centered in height AND on the right.
 I am baffled why movement on 2 axis is so complicated, especially since top, right, left etc. exist.
+- html centering issue
 
 Meh, the page can scale from 75% to 125% anything too big and stuff just breaks,
 anything too small, and you cant read text at all.
 I'd need like an adaptive font size to fix this.
+- Scaling issue
 
 I should have planned out better in which language I was going to write which part.
 Now I wanted to have all the frontend in german, and now the backend has like half german, 
 half english languages
+- Language issue
 
 Ich überlege, ob es nicht sinnvoller wäre, das frontend auch mit node über den gleichen Prozess zu hosten.
 In der Fragestellung scheint es für mich so, als sollte man das ganze über zwei verschiedene Prozesse machen,
@@ -110,6 +118,8 @@ Und die gitignore kann man ja auch umgehen, indemm man sehr selektiv im adden is
 Aber sowas wie die tsconfig oder package.json MÜSSEN ja in dem Root Ordner sein.
 Es sei denn, ich könnte irgendwie sagen, dass die root vom Projekt einen Order darüber ist,
 sodass ich frontend auch als Endpoint nutzen kann.
+- Probleme mit Aufgabenstellung
 
 Ich habe Probleme damit, dass alle Endpoints als /charging-sessions beginnen,
 und NUR Delete will dann noch einen variablen pfad mit der id als nächstes.
+- Delete Endpoint stuff again
