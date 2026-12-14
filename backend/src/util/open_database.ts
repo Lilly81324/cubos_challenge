@@ -2,6 +2,20 @@
 import { readFileSync, openSync, closeSync, writeFileSync } from 'fs'
 import { entry_list } from './packet_interfaces'
 
+
+/**
+ * Attempts to open, read and close database
+ * 
+ * @returns contents of database as json in plaintext
+ * @warning will throw exception if problems with file
+ */
+function read_db(): string {
+    const fd = openSync('./backend/content/database.json', 'r');
+    const raw_data = readFileSync(fd).toString();
+    closeSync(fd);
+    return raw_data;
+}
+
 /**
  * Opens the database and checks if the contents are valid
  * 
@@ -13,17 +27,29 @@ export function open_database(
 ): entry_list | undefined {
     let fd: number = 0;
     let raw_data: string = "";
+    let reading_failed = false;
 
     // Open and read file
     try {
-        fd = openSync('./backend/content/database.json', 'r');
-        raw_data = readFileSync(fd).toString();
+        raw_data = read_db();
     }
     catch (e) {
-        setErrorMessage("Fehler: Datenbank Datei fehlt oder ist nicht lesbar");
-        return undefined;
+        reading_failed = true;
     }
-    closeSync(fd);
+
+    if (reading_failed) {
+        try {
+            fd = openSync('./backend/content/database.json', 'w');
+            writeFileSync(fd, JSON.stringify({entries: []}, null, 4), 'utf8')
+            closeSync(fd);
+            raw_data = read_db();
+            console.log("Keine nutzbare Datenbank gefunden. Eine neue wurde erstellt.")
+        }
+        catch (e) {
+            setErrorMessage("Fehler: Datenbank Datei fehlt oder ist nicht lesbar.");
+            return (undefined);
+        }
+    }
 
     // Verify parsablity
     let entry_list: entry_list = {entries: []}
