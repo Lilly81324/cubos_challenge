@@ -3,6 +3,14 @@ import { handleResponseMessage } from './handleResponseMessage.js'
 
 const deleteButton = document.getElementById("DeleteSubmitButton")
 
+function onException() {
+    deleteButton.disabled = false;
+    deleteButton.innerHTML = "Eintrag löschen";  
+    const message = "Fehler 444: Keine Antwort vom Server";
+    console.log(message);
+    document.getElementById("ResponseField").innerHTML = message;
+}
+
 export function sendDeleteRequest(id) {
     console.log("Schicke Anfrage Eintrag #", id, " zu löschen...");
     deleteButton.disabled = true;
@@ -21,6 +29,9 @@ export function sendDeleteRequest(id) {
     .then((data) => {
         handleResponseMessage(data);
         getEntries();
+    })
+    .catch((e) => {
+        onException();
     });
 }
 

@@ -3,6 +3,13 @@ import { handleResponseMessage } from './handleResponseMessage.js'
 
 const postButton = document.getElementById("PostSubmitButtons");
 
+function onException() {
+    postButton.disabled = false;
+    postButton.innerHTML = "Eintrag hochladen";
+    const message = "Fehler 444: Keine Antwort vom Server";
+    console.log(message);
+    document.getElementById("ResponseField").innerHTML = message;
+}
 
 /**
  * Called on Post Forms submit event, sends Post Request to the backend to post a new entry
@@ -37,5 +44,8 @@ export function postEntry(event, form) {
         .then((data) => {
             handleResponseMessage(data);
             getEntries();
+        })
+        .catch((e) => {
+            onException();
         });
 }

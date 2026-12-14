@@ -23,3 +23,15 @@ export function handleResponseMessage(response) {
     document.getElementById("ResponseField").innerHTML = message;
     return error;
 }
+
+/**
+ * 
+ * if Valid
+ * -> all good
+ * else if try to parse
+ * -> print message
+ * catch not parsing 
+ * -> print feed
+ * 
+ * 
+ */

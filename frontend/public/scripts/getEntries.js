@@ -2,8 +2,23 @@ import { handleResponseMessage } from './handleResponseMessage.js';
 import { createEntryElement } from './createEntryElement.js';
 
 const getButton = document.getElementById("GetEntriesButton");
+const entry_list = document.getElementById("EntryList");
 
 export let lastRefresh = 0;
+
+function onException() {
+    getButton.disabled = false;
+    getButton.innerHTML = "Einträge neu laden ↻";
+    while (entry_list.firstChild) {
+        entry_list.removeChild(entry_list.lastChild);
+    }
+    const holder = document.createElement("h2");
+    holder.appendChild(document.createTextNode("Fehler beim Laden der Einträge"));
+    entry_list.appendChild(holder);
+    const message = "Fehler 444: Keine Antwort vom Server";
+    console.log(message);
+    document.getElementById("ResponseField").innerHTML = message;
+}
 
 /**
  * Sends a GET Request to the backend, and populates the Entry Section based on the Response
@@ -21,13 +36,11 @@ export function getEntries() {
         }
     })
     .then(
-        (response) => {
-            getButton.disabled = false;
-            getButton.innerHTML = "Einträge neu laden ↻";
-            return (response.json());
-        }
+        (response) => response.json()
     )
     .then((data) => {
+        getButton.disabled = false;
+        getButton.innerHTML = "Einträge neu laden ↻";
         error = handleResponseMessage(data);
         if (!error)
             console.log(`${data.entries.length} Einträge erhalten`);
@@ -49,5 +62,8 @@ export function getEntries() {
         lastRefresh = Date.now();
         const elem = document.getElementById("LastEntryRefreshDate")
         elem.innerHTML = `Letzer Stand: \n${new Date(lastRefresh).toLocaleString('de-DE', {timezone: 'Europe/Berlin'})}`;
+    })
+    .catch((e) => {
+        onException()
     });
 }
