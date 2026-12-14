@@ -1,5 +1,4 @@
 Fix Readme
-Look into windows compatibility?
-Verify databases content every time before reading or writing to it
+Verify databases content every time before reading it
 
 Bonus
