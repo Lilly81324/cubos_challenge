@@ -31,6 +31,6 @@
             <EntryLine :descriptor="totalChargeDesc" :value="entry.total_charge" :unit="totalChargeUnit" />
             <EntryLine :descriptor="costDesc" :value="entry.id" :unit="costUnit" />
         </div>
-        <button ">Delete</button>
+        <button @click="deleteEntry(entry.id)">Delete</button>
     </div>
 </template>
