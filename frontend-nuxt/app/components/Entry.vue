@@ -20,6 +20,17 @@
     const totalChargeUnit = "kwh";
     const costDesc = "Kosten:";
     const costUnit = "Euro";
+
+    // Define emit function to be emitting an array of events, here just one
+    const emit = defineEmits(['reloadEntries', 'deleteRequestFailed']);
+    // Define function for emitting event, again?
+    // What is the point of this repetition?
+    const emitReloadEntries = () => {
+        emit('reloadEntries');
+    }
+    const emitDeleteFailed = () => {
+        emit('deleteRequestFailed');
+    }
 </script>
 
 <template>
@@ -31,6 +42,6 @@
             <EntryLine :descriptor="totalChargeDesc" :value="entry.total_charge" :unit="totalChargeUnit" />
             <EntryLine :descriptor="costDesc" :value="entry.id" :unit="costUnit" />
         </div>
-        <button @click="deleteEntry(entry.id)">Delete</button>
+        <button @click="deleteEntry(entry.id, emitReloadEntries, emitDeleteFailed)">Löschen</button>
     </div>
 </template>

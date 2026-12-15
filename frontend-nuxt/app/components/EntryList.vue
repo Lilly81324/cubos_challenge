@@ -13,13 +13,26 @@ const emitFunctionName = defineEmits<{eventName: [varName: varType]}>()
 <!-- An Event is sent back to parent-->
 <script setup lang="ts">
     const { data: response, status, error, refresh } = await useFetch('http://localhost:3000/charging-sessions');
+    /*
+    const getEntryReturnObj: {
+        entries: undefined | Array<entryType>,
+        refresh: () => void
+    } = getEntries();
+    const entries = getEntryReturnObj.entries;
+    const refresh = getEntryReturnObj.refresh;*/
+    function postRequestFailed() {
+        alert("Der Server konnte den Eintrag nicht hochladen");
+    }
+    function deleteRequestFailed() {
+        alert("Der Server konnte den Eintrag nicht löschen");
+    }
 </script>
 
 <template>
     <div v-if="(status == 'success')" style="display: grid; grid-template-columns: repeat(5, 1fr); grid-column-gap: 010px; grid-row-gap: 10px; overflow: auto"">
-        <Entry  v-for="entry in response.entries" :entry="entry" />
+        <Entry  @reloadEntries="refresh()" @deleteRequestFailed="deleteRequestFailed()" v-for="entry in response.entries" :entry="entry" />
     </div>
-    <p v-else-if="(error)">"Error while getting Entries"</p>
+    <p v-else-if="(error)">"Fehler beim Laden der Einträge"</p>
     <button @click="refresh()">Refresh</button>
-    <button @click="printResponse()">Print Response</button>
+    <PostButton @reloadEntries="refresh()" @postRequestFailed="postRequestFailed()" />
 </template>

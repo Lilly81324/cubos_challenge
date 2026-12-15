@@ -12,17 +12,32 @@ const emitFunctionName = defineEmits<{eventName: [varName: varType]}>()
  --> 
 <!-- An Event is sent back to parent-->
 <script setup lang="ts">
-const props = defineProps<{entry: {id: number; date: number; charge_time: number; total_charge: number; cost: number}}>()
-const emit = defineEmits<{save: [message: string]}>()
+    // Hardcoded for now because I dont have enough time to learn Forms :c
+    const entry: postEntryType = {
+        entry: {
+            battery_size: 2500,
+            charge_before: 40,
+            charge_after: 60,
+            energy_cost: 0.3,
+            charging_speed: 300
+        }
+    };
+
+    const emit = defineEmits(['reloadEntries', 'postRequestFailed']);
+
+    const emitReloadEntries = () => {
+        emit('reloadEntries');
+    };
+
+    const postRequestFailed = () => {
+        emit('postRequestFailed');
+    };
+    
 </script>
 
 <template>
-    <article class="card">
-        <p>{{ entry.id }}</p>
-        <p>{{ entry.date }}</p>
-        <p>{{ entry.charge_time }}</p>
-        <p>{{ entry.total_charge }}</p>
-        <p>{{ entry.cost }}</p>
-        <button @click="console.log('leel')">Save</button>
-    </article>
+    <button stlye="margin: 2%" @click="postEntry(entry, emitReloadEntries, postRequestFailed)">
+        Beispiel-Eintrag hochladen 
+        (funktioniert nur einmal pro Seite)
+    </button>
 </template>
