@@ -12,17 +12,14 @@ const emitFunctionName = defineEmits<{eventName: [varName: varType]}>()
  --> 
 <!-- An Event is sent back to parent-->
 <script setup lang="ts">
-defineProps<{entry: {id: number; date: number; charge_time: number; total_charge: number; cost: number}}>()
-const emit = defineEmits<{save: [message: string]}>()
+    const { data: response, status, error, refresh } = await useFetch('http://localhost:3000/charging-sessions');
 </script>
 
 <template>
-    <article class="card">
-        <p>{{ entry.id }}</p>
-        <p>{{ entry.date }}</p>
-        <p>{{ entry.charge_time }}</p>
-        <p>{{ entry.total_charge }}</p>
-        <p>{{ entry.cost }}</p>
-        <button @click="emit('save', 'somebody');">Save</button>
-    </article>
+    <div v-if="(status == 'success')" style="display: grid; grid-template-columns: repeat(5, 1fr); grid-column-gap: 010px; grid-row-gap: 10px; overflow: auto"">
+        <Entry  v-for="entry in response.entries" :entry="entry" />
+    </div>
+    <p v-else-if="(error)">"Error while getting Entries"</p>
+    <button @click="refresh()">Refresh</button>
+    <button @click="printResponse()">Print Response</button>
 </template>
