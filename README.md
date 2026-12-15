@@ -31,7 +31,10 @@ npm run dev
 Das Projekt hostet einen Webserver lokal, und ermöglicht es,
 Daten von E-Tankstellen-Ladeprozessen abzuspeichern.<br>
 Durch die Webseite auf http://localhost:3000/ können Einträge angesehen, hochgeladen und gelöscht werden.
-Siehe "Was macht es" Sektion in "Teil 1 Readme.md" und "Teil 2 Reamde.md" für mehr Details
+Durch die Webseite auf http://localhost:3001/ können Einträge angesehen, hochgeladen und gelöscht werden,
+aber schlechter.
+
+Siehe "Was macht es" Sektion in "Teil 1 Readme.md", "Teil 2 Reamde.md" und "Teil 3 Readme.md" für mehr Details
 
 # Zeitaufwand
 Von 15:00 09.12.2026 bis 23:59 15.12.2025
