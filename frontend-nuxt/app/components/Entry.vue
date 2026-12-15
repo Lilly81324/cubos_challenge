@@ -10,10 +10,6 @@
         }`
         return (timestring)
     }
-    const nothing = "";
-    const idText = "ID:";
-    const dateDec = "Datum:";
-    const dateUnit = "s seit Epoch"
     const chargeTimeDesc = "Ladedauer:";
     const chargeTimeUnit = "Stunden";
     const totalChargeDesc = "Geladen:";
