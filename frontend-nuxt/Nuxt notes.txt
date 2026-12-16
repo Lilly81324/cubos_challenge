@@ -1,0 +1,230 @@
+Running code {
+    I can make a script inside a components file, which can interact in that specific enviroment freely.
+    Variables created in the script can be accessed in the entire component,
+    such as defining and running funtions.
+
+    <script lang="ts" setup>
+        const fun = (() => {console.log("Hello World!")})
+    </script>
+    <template>
+        <button @click="fun()">Fun</button>
+    </template>
+
+
+    Vue Code
+    Alternatively quick code can be ran INSIDE a component with the following .. uh .. properties?
+
+    v-bind: Links html property to local variable
+    Here I link the Elements height to the variable called localVar
+    <Element v-bind:height="localVar"></Element>
+
+    v-if: Creates the Element only when the condition is true.
+    Here the first element is rendered if our localVar variable is set to 1,
+    the second is set if its 2, and the last if its neither
+    <Element v-if="localVar == 1">1</Element>
+    <Element v-else-if="localVar == 2">2</Element>
+    <Element v-else>I dunno man</Element>
+
+    v-show: Similar to if, but this hides, unless condition is true
+    <Element v-show="localVar == 1">I am here!</Element>
+
+    v-for: like a for loop, the object kind
+    Here I loop over the elements of "localArray" and store each as varName inside an Element
+    <Element v-for"varName in localArray">{{varName}}</Element
+
+    v-on: Listens to the events of the element
+    Here, the button already naturally comes with a 'click' event which I use,
+    to hook our alert function into.
+    <button v-on:click="alert('A button has been clicked')">Dont click</button>
+}
+
+Sending Requests {
+    i am not really sure on this syntax, but this is Reacts useStates all over again.
+    Here I make a ? which will have the 
+    response as the http response.
+    status will be a string that represents the status of the request
+    error will be true if the request failed
+    refresh is a function which does the same request again
+    const { data: response, status, error, refresh } = await useFetch('http://localhost:3000/charging-sessions');
+    useFetch is needed while a page renders, so if i understand correctly, it will always run this when the page is accessed
+}
+
+Component Communication {
+    Parent -> Child {
+        Its props from React again. yay.
+        Receives a variable with the name varName and of type varType that is usable in this component.
+        <script setup lang="ts">
+            defineProps<{ varName: varType }>()
+        </script>
+        Parent must hand it down like:
+        <ChildElement :varName="varName" />
+        where the first varName must be a local variable and the ="..." is the name to parse the prop through as
+
+        Alternatively I can store data in the child element like this:
+        <ChildElement key="value"/>
+        and then the child catches like:
+        <script>
+            export default {
+                props: [
+                    key
+                ]
+            }
+        </script>
+        <h1>{{key}}</h1>
+        to make a header with "value" in it
+    }
+
+    Child -> Parent {
+        Peep Emit
+            In Child:
+            <script>
+            const emit = defineEmits<{save: [message: string]}>()
+            </script>
+            <button @click="emit('save', 'somebody');">Save</button>
+            In Parent:
+            <ChildElement v-on:save="(localVar: string) => {console.log(localVar)}"/>
+            When button is clicked, emits 'save' event with 'somebody' as the value,
+            which is caight at the parents v-on, which runs the function with 'somebody' as its argument
+            https://www.xjavascript.com/blog/defineemits-typescript/
+
+            
+            For payloads use:
+            In Child: 
+            const emit = defineEmits<{(event: 'dataEvent', data: string): void}>();
+            const emitPayload = () => { emit('dataEvent', 'Hello World!')}
+    }
+    
+    Between unrelated Elements {
+        Use useStates
+        export const useEntries = () => useState<string[]>('entries', () => [])
+        Gives us a function which we can use to get access to the 'global' entries variable like this:
+        const entries = useEntries();
+        entries.pop()
+        entries.push(...)
+        In a different file the same code gives us access to the same variable
+    }
+}
+
+Understand useFetch
+    Good Source: https://youtu.be/4uI2RT-Efsw?t=527
+    Even better: https://nuxt.com/docs/4.x/api/composables/use-fetch#reactive-keys-and-shared-state
+    Like useState this is a "composable" which means ... something
+    Syntax:
+    const { data: response, status, error, refresh } = await useFetch(`http://localhost:3000/charging-sessions/:${id}`, {method: 'DELETE'});
+    Creates 4 references, which just like in React are like pointers.
+    In scripts you need to access the .value property to access the content.
+    data
+        Reference to response
+        Value will hold the body of the request as a string, if Response is successfull
+    status:
+        Reference to the status of the Request
+        Value will be "pending", "success" or "error" as a string.
+    error: 
+        Reference to string about the type of error
+        Value will be undefined at message success, but if error occurs,
+        will be set to a string outlining the status code and url of the failed request
+    refresh:
+        Plain function
+        Running the function will send out another Request just like before
+
+    Types:
+        type AsyncData<DataT, ErrorT> = {
+            data: Ref<DataT | undefined>
+            error: Ref<ErrorT | undefined>
+            status: Ref<AsyncDataRequestStatus>
+                type AsyncDataRequestStatus = 'idle' | 'pending' | 'success' | 'error'
+            pending: Ref<boolean>
+            refresh: (opts?: AsyncDataExecuteOptions) => Promise<void>
+            execute: (opts?: AsyncDataExecuteOptions) => Promise<void>
+            clear: () => void
+
+    Examples:
+        I tried sending a Delete Request like above to the backend, trying to delete a non registered ID.
+        response.value was undefined, status.value was "error" and error.value was
+        "H3Error: [DELETE] "http://localhost:3000/charging-sessions/:6": 404 Not Found"
+        which looks just like the message the browser writes in the console normally on a failed request.
+        "DELETE http://localhost:3000/charging-sessions/:6 404 (Not Found)"
+    This is a problem, because if I cant still catch the body of a Request that is not 200,
+    we cant use any of the cool error messages i send over in the body.
+    It also means that the only way to differentiate different errors would be parsing the long string from error.value,
+    and trying to get the http status code.
+    There is this one thread which is almost about this issue:
+    https://stackoverflow.com/questions/71564354/parsing-body-in-response-that-is-a-non-200-status-code-typescript-vue
+    Then there is this git issue:
+    https://github.com/vueuse/vueuse/issues/553
+    which links to
+    https://github.com/vueuse/vueuse/blob/8d1f05fa232e8580186872c468b4b04b1d16cfb4/packages/core/useFetch/index.md
+    Turns out, as noted in the documentation, this is for Vue 5.3.: https://v5-3-0.vueuse.org/core/usefetch/#events
+    But setting up a basic Vue project expects version 3.5 instead.
+    Maybe 3.5 is the package version only? Cause on the npm vue page that is the newest release.
+    For now it seems like its impossible to read the different messages,
+    and I will have to just have to react based on failure and situational context.
+
+
+What im gonna need:
+    Multiple Components with good css, which means i will prolly need to get a css for this project
+        -> we got picocss for now
+    A button that gets data from a form,
+    
+    converts that into an object,
+    sends a POST Request,
+        -> Easily doable with useFetch
+    catches the Response,
+        -> Can be done, but errors cant be discerned from each other
+    can change the writing on other objects,
+
+    and can tell the system to run the code for getting new entries.
+        -> Already done for Delete Requests, but that was only possible by emitting from Entry > EntryList.
+           But since Post Form and Entries are in different objects, this will be much harder to do.    
+    
+    For the cross-component communication maybe we can use events,
+    I'd rather not parse functions to communicate down from the top level through everything
+
+    I can use Vue Events for cross-element communication.
+    https://vuejs.org/guide/components/events.html
+    Means that the child will emit summin, then the parent catches it with v-on, and then emits that to Its parent and so forth.
+
+    I could also make a health endpoint on the backend,
+    to ping and make sure the server is running and has a valid db,
+    which I can then combine with middleware to tell the user to boot the server first
+
+    Change of Plans, since the Entry Delete Button is a child of the EntryList,
+    and the EntryList is responsible for re-getting entries,
+    we just emit something that travles upwards, and then the List can run refresh on the event.
+    Problem: Now when I press Delete backend receives Options > Get > Delete
+    Might be cause of an async error
+
+    I have an Element, which is supposed to display Messages,
+    which get set whenever a Respone is received, 
+    and give Info about the Behaviour of the Server.
+    This means that I will have to access that element from many different positions and elements.
+    Prop drilling is terrible, im not doing that.
+    The other logical choice would be to use useStates.
+    But apparently they dont really work in ssr?
+    I tried to create a Composable for this Elements message field:
+    export const useServerReponseMessage = () => useState<string>('serverResponseMessage', () => "-")
+    Which I would reference in the script part of the elements like:
+    const serverResponseMessage = useServerResponseMessage();
+    But with that I get the error
+    "A composable that requires access to the Nuxt instance was called outside of a plugin, 
+    Nuxt hook, Nuxt middleware, or Vue setup function. This is probably not a Nuxt bug."
+    So I will need to learn what that means before I can continue.
+
+    Okay I am utterly dumbfounded by this.
+    Vue says "alert is not defined" to 
+    alert("Der Server meldet sich nicht");
+    Which gets even weirder considering I used the same code before, and that didnt throw an error?
+    Actually, it turns out, that the failing alert was inside a <script> on its own like that,
+    but declaring
+    function deleteRequestFailed() {
+        alert("Der Server konnte den Eintrag nicht löschen");
+    }
+    and running that function inside an element when it receives an event is fine?!
+    I think thats it for me, there is simply too much to do for the bonus,
+    I wont be able to learn all theese different things at once.
+
+    I am gonna make a button for Posting a fixed object to the backend and call it there.
+
+    Der Post Button funktioniert nur einmal pro Neuladen der Seite.
+    Ich muss entweder zu $fetch wechseln, was ich laut Aufgabenblatt nicht darf,
+    oder mich in setup() reinfuchsen, wofür ich leider keine zeit habe.

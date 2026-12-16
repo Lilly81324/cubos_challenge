@@ -1,0 +1,20 @@
+{
+  "name": "frontend-nuxt",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@picocss/pico": "^2.1.1",
+    "nuxt": "^4.7.1",
+    "valibot": "^1.6.0",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.3",
+    "vuelidate": "^0.7.7"
+  }
+}

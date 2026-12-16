@@ -1,0 +1,50 @@
+PageHeader (dark green background)
+    Centered Text in bold letters
+        Lillys Cubos Bewerbungsprojekt (powered by Nuxt)
+
+Container
+    Container  (dark green background)
+        SectionHeader "Neuen Eintrag hochladen"
+        PostForm
+            PostFormField 
+            PostFormField 
+            PostFormField 
+            PostFormField 
+            PostFormField 
+            Container
+                Button (right) Eintrag hochladen
+    Container
+        Container  (dark green background)
+            SectionHeader "Bestehenden Eintrag löschen"
+            DeleteForm
+                TextBox (left)
+                InputField (middle)
+                Button (right)
+        Container  (dark green background)
+            SectionHeader "Antwort vom Server"
+            ResponseTextBox overflow: auto
+Container (dark green background)
+    Container
+        SectionHeader (left)
+        Button (middle)
+        Container
+            TextBox (left)
+            TextBox (right)
+    Container
+        [Entries]
+
+
+PostFormField
+    TextBox (left)
+    Form Input Field (middle)
+    TextBox (right)
+
+
+Entry
+    Textbox Date (top left)
+    TextBox EntryId (top right)
+    Container (bot left)
+        TextBox
+        TextBox
+        TextBox
+    Delete button (bot right)
