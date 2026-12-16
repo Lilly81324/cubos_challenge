@@ -72,19 +72,19 @@ function parse_post_to_entry(data: string, set_error: (msg: string) => void): po
     const e = obj.entry
     if (!inputCheck(e.battery_size, "Akkugröße", set_error, 0, Infinity))
         return (undefined);
+    post.battery_size = Number(e.battery_size);
     if (!inputCheck(e.charge_before, "Ladestand vorher", set_error, 0, 100))
         return (undefined);
+    post.charge_before = Number(e.charge_before);
     if (!inputCheck(e.charge_after, "Ladestand nacher", set_error, 0, 100))
         return (undefined);
+    post.charge_after = Number(e.charge_after);
     if (!inputCheck(e.energy_cost, "Strompreis", set_error, 0, Infinity))
         return (undefined);
+    post.energy_cost = Number(e.energy_cost);
     if (!inputCheck(e.charging_speed, "Ladeleistung", set_error, 0, Infinity))
         return (undefined);
-    post.battery_size = e.battery_size as number;
-    post.charge_before = e.charge_before as number;
-    post.charge_after = e.charge_after as number;
-    post.energy_cost = e.energy_cost as number;
-    post.charging_speed = e.charging_speed as number;
+    post.charging_speed = Number(e.charging_speed);
     if (post.charge_after < post.charge_before) {
         set_error("Ladung darf sich während des Ladens nicht verringern");
         return (undefined);

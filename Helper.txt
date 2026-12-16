@@ -33,6 +33,14 @@ Test Cases:
 # Invalid urls
     curl localhost:3000/taxes
 
+# Checking for numeric comparison and NOT lexicographic one
+    curl --header "Content-Type: application/json"   --request POST   --data '{"entry": {"battery_size": 1000, "charge_before": "20", "charge_after": "100", "energy_cost": 5, "charging_speed": 50}}'   http://localhost:3000/charging-sessions
+
+# Escape projects scope with '..' in url
+    curl http://'localhost:3000/../../Readme.md' --path-as-is
+
+# Edit JSON and invalidate the syntax after starting server, and try to post a valid request
+
 #GET
 #Send valid GET Request
     curl localhost:3000/charging-sessions

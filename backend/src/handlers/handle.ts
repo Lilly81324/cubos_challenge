@@ -4,6 +4,20 @@ import { handle_get } from './handle_get';
 import { handle_delete } from './handle_delete';
 import { handle_invalid_request } from './handle_invalid_request';
 import { IncomingMessage, ServerResponse } from "http";
+import { error_response } from '../util/packet_interfaces'
+
+/**
+ * Checks if a url contains ".." to try and cheese the path to escape the file system for frontend files
+ */
+function check_malicious_url(url: string): boolean {
+    const list = url.split("/");
+    let malicious = false;
+    list.forEach((subpath: string) => {
+        if (subpath == "..")
+            malicious = true;
+    })
+    return (malicious);
+}
 
 /**
  * Used to get the id for Delete Requests
@@ -33,6 +47,20 @@ export const handler = async (req: IncomingMessage, res: ServerResponse) => {
         console.log("Created Options response");
         return
     }
+
+    // Check for .. in url, assume its malicious. This should get properly reworked, but is good enough for now
+    if (req.url && check_malicious_url(req.url)) {
+
+        res.writeHead(403, { 'Content-Type': 'application/json' });
+        const error_obj: error_response = {
+            code: 403,
+            message: `Verboten: ".." in URL ist nicht erlaubt`
+        }
+        res.end(JSON.stringify(error_obj));
+        console.log(`Fehler 403 Verboten: Nutzer hat versucht Pfadsystem zu entkommen: ${req.url}`)
+        return ;
+    }
+
     if ((req.method == "GET" || req.method == "HEAD")
         && req.url 
         && !(req.url.startsWith("/charging-sessions"))) {

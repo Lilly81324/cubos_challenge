@@ -16,9 +16,8 @@ export function load_database(res: ServerResponse): undefined | entry_list {
         error_msg = error
     });
     if (!entry_list) {
-        console.log(error_msg);
         error_opening_file(res, error_msg);
-        return ({entries: []})
+        return (undefined)
     }
     return (entry_list);
 }
